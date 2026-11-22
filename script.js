@@ -679,19 +679,18 @@ function getIncomeForCountry(iso3, year) {
 
 
 // Format income in 2021 international dollars
+
 function formatIncome(value) {
 
     const number = getNumericValue(value);
 
-    if (
-        number === null ||
-        number < 0
-    ) {
+    if (number === null || number < 0) {
         return "No data";
     }
 
-    return number.toFixed(2) + " intl$/day";
+    return "$" + number.toFixed(2);
 }
+
 
 
 // Build the income portion of a tooltip
