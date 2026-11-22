@@ -8,13 +8,18 @@
 // 1. CONFIGURATION
 // ==========================================
 
-// Existing project dataset
 const DATA_FILE =
     "data/beyond_the_period_unicef_menstrual_health_all_years.csv";
+
 const WORLD_BANK_DATA_FILE =
     "data/world_bank_menstrual_material_rates.csv";
+
 const PERIOD_PAD_DATA_FILE =
     "data/period_pad_prices_by_country_2024.csv";
+
+const INCOME_DATA_FILE =
+    "data/beyond_the_period_income_by_country_year.csv";
+
 const WORLD_BANK_VALUE_COLUMN =
     "Women and girls who use menstrual materials " +
     "(% of women and girls ages 15-49 who had a menstrual period within the last year)";
@@ -23,11 +28,14 @@ const WORLD_BANK_VALUE_COLUMN =
 let menstrualData = [];
 let worldBankData = [];
 let periodPadData = [];
+let incomeData = [];
+
 let selectedCountry = "";
 let selectedYear = null;
 
-// Supported indicators
+// Available indicators
 const indicators = {
+
     materials_total: {
         label: "Menstrual Material Use (existing project dataset)",
         dataSource: "project",
@@ -91,250 +99,261 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 // ==========================================
-// 3. LOAD DATA SOURCES
+// 3. CSV LOADING HELPER
 // ==========================================
 
-function loadData() {
+function loadCSV(file) {
 
-    Papa.parse(DATA_FILE, {
+    return new Promise((resolve, reject) => {
 
-        download: true,
-        header: true,
-        skipEmptyLines: true,
+        Papa.parse(file, {
 
-        complete: function(results) {
+            download: true,
+            header: true,
+            skipEmptyLines: true,
 
-            if (results.errors.length > 0) {
-                console.warn(
-                    "CSV parsing warnings:",
-                    results.errors
-                );
-            }
+            complete: function(results) {
 
-            // Clean and validate each record
-            menstrualData = results.data
-                .filter(row => {
-
-                    return (
-                        row.country &&
-                        row.iso3 &&
-                        String(row.year).trim() !== "" &&
-                        Number.isFinite(Number(row.year))
+                if (results.errors.length > 0) {
+                    console.warn(
+                        `CSV warnings for ${file}:`,
+                        results.errors
                     );
+                }
 
-                })
-                .map(row => {
+                resolve(results.data);
+            },
 
-                    return {
-                        ...row,
-
-                        country: row.country.trim(),
-
-                        iso3: row.iso3
-                            .trim()
-                            .toUpperCase(),
-
-                        year: Number(row.year)
-                    };
-
-                });
-
-            if (menstrualData.length === 0) {
-
-                showError(
-                    "No valid records were found in the existing project dataset."
-                );
-
-                return;
+            error: function(error) {
+                reject(error);
             }
-
-            console.log(
-                "Successfully loaded",
-                menstrualData.length,
-                "existing project dataset records"
-            );
-
-            loadWorldBankData();
-        },
-
-        error: function(error) {
-
-            console.error(
-                "Error loading the existing project dataset:",
-                error
-            );
-
-            showError(
-                "Unable to load the existing project dataset. " +
-                "Check the CSV filename and GitHub path."
-            );
-        }
-    });
-}
-
-function loadWorldBankData() {
-
-    Papa.parse(WORLD_BANK_DATA_FILE, {
-
-        download: true,
-        header: true,
-        skipEmptyLines: true,
-
-        complete: function(results) {
-
-            if (results.errors.length > 0) {
-                console.warn(
-                    "World Bank CSV parsing warnings:",
-                    results.errors
-                );
-            }
-
-            worldBankData = results.data
-                .filter(row => {
-
-                    return (
-                        row.Economy &&
-                        row["Economy Code"] &&
-                        String(row.Year).trim() !== "" &&
-                        Number.isFinite(Number(row.Year))
-                    );
-
-                })
-                .map(row => {
-
-                    return {
-                        country: row.Economy.trim(),
-                        iso3: row["Economy Code"]
-                            .trim()
-                            .toUpperCase(),
-                        year: Number(row.Year),
-                        value: row[WORLD_BANK_VALUE_COLUMN]
-                    };
-
-                });
-
-            if (worldBankData.length === 0) {
-
-                showError(
-                    "No valid country records were found in the World Bank dataset."
-                );
-
-                return;
-            }
-
-            console.log(
-                "Successfully loaded",
-                worldBankData.length,
-                "World Bank records"
-            );
-
-            loadPeriodPadData();
-        },
-
-        error: function(error) {
-
-            console.error(
-                "Error loading the World Bank CSV:",
-                error
-            );
-
-            showError(
-                "Unable to load the World Bank dataset. " +
-                "Check the CSV filename and GitHub path."
-            );
-        }
-    });
-}
-
-function loadPeriodPadData() {
-
-    Papa.parse(PERIOD_PAD_DATA_FILE, {
-
-        download: true,
-        header: true,
-        skipEmptyLines: true,
-
-        complete: function(results) {
-
-            if (results.errors.length > 0) {
-                console.warn(
-                    "Period pad CSV parsing warnings:",
-                    results.errors
-                );
-            }
-
-            periodPadData = results.data
-                .filter(row => {
-
-                    return (
-                        row.Economy &&
-                        row["Economy Code"] &&
-                        String(row.Year).trim() !== "" &&
-                        Number.isFinite(Number(row.Year))
-                    );
-
-                })
-                .map(row => {
-
-                    return {
-                        country: row.Economy.trim(),
-                        iso3: row["Economy Code"]
-                            .trim()
-                            .toUpperCase(),
-                        year: Number(row.Year),
-                        pricePerPad: row["Price per cheapest pad (USD)"],
-                        lifetimeCost:
-                            row["Lifetime cost of having a period (USD)"]
-                    };
-
-                });
-
-            if (periodPadData.length === 0) {
-
-                showError(
-                    "No valid country records were found in the period pad dataset."
-                );
-
-                return;
-            }
-
-            console.log(
-                "Successfully loaded",
-                periodPadData.length,
-                "period pad price records"
-            );
-
-            populateCountryDropdown();
-            populateYearDropdown();
-            initializeDashboard();
-        },
-
-        error: function(error) {
-
-            console.error(
-                "Error loading the period pad CSV:",
-                error
-            );
-
-            showError(
-                "Unable to load the period pad dataset. " +
-                "Check the CSV filename and GitHub path."
-            );
-        }
+        });
     });
 }
 
 
 // ==========================================
-// 4. YEAR SELECTOR
+// 4. LOAD ALL DATA SOURCES
+// ==========================================
+
+async function loadData() {
+
+    try {
+
+        // Load the three existing required datasets
+        const [
+            menstrualRows,
+            worldBankRows,
+            periodPadRows
+        ] = await Promise.all([
+
+            loadCSV(DATA_FILE),
+
+            loadCSV(WORLD_BANK_DATA_FILE),
+
+            loadCSV(PERIOD_PAD_DATA_FILE)
+
+        ]);
+
+        // ----------------------------------
+        // UNICEF menstrual health data
+        // ----------------------------------
+
+        menstrualData = menstrualRows
+
+            .filter(row =>
+                row.country &&
+                row.iso3 &&
+                String(row.year).trim() !== "" &&
+                Number.isFinite(Number(row.year))
+            )
+
+            .map(row => ({
+                ...row,
+
+                country: row.country.trim(),
+
+                iso3: row.iso3.trim().toUpperCase(),
+
+                year: Number(row.year)
+            }));
+
+
+        // ----------------------------------
+        // World Bank menstrual material use
+        // ----------------------------------
+
+        worldBankData = worldBankRows
+
+            .filter(row =>
+                row.Economy &&
+                row["Economy Code"] &&
+                String(row.Year).trim() !== "" &&
+                Number.isFinite(Number(row.Year))
+            )
+
+            .map(row => ({
+                country: row.Economy.trim(),
+
+                iso3: row["Economy Code"]
+                    .trim()
+                    .toUpperCase(),
+
+                year: Number(row.Year),
+
+                value: row[WORLD_BANK_VALUE_COLUMN]
+            }));
+
+
+        // ----------------------------------
+        // Period pad prices and lifetime cost
+        // ----------------------------------
+
+        periodPadData = periodPadRows
+
+            .filter(row =>
+                row.Economy &&
+                row["Economy Code"] &&
+                String(row.Year).trim() !== "" &&
+                Number.isFinite(Number(row.Year))
+            )
+
+            .map(row => ({
+                country: row.Economy.trim(),
+
+                iso3: row["Economy Code"]
+                    .trim()
+                    .toUpperCase(),
+
+                year: Number(row.Year),
+
+                pricePerPad:
+                    row["Price per cheapest pad (USD)"],
+
+                lifetimeCost:
+                    row["Lifetime cost of having a period (USD)"]
+            }));
+
+
+        // Verify required datasets loaded
+        if (
+            menstrualData.length === 0 ||
+            worldBankData.length === 0 ||
+            periodPadData.length === 0
+        ) {
+
+            showError(
+                "One or more required datasets are empty. " +
+                "Check the CSV files and column names."
+            );
+
+            return;
+        }
+
+
+        // ----------------------------------
+        // NEW: World Bank income data
+        // ----------------------------------
+
+        // Income is optional: the original dashboard
+        // should still function if its CSV fails.
+
+        try {
+
+            const incomeRows =
+                await loadCSV(INCOME_DATA_FILE);
+
+            incomeData = incomeRows
+
+                .filter(row =>
+                    row.iso3 &&
+                    String(row.year).trim() !== "" &&
+                    Number.isFinite(Number(row.year))
+                )
+
+                .map(row => ({
+
+                    country: (row.country || "").trim(),
+
+                    iso3: row.iso3
+                        .trim()
+                        .toUpperCase(),
+
+                    year: Number(row.year),
+
+                    dailyIncome: getNumericValue(
+                        row.income_consumption_per_day_2021_intl
+                    )
+                }))
+
+                .filter(row =>
+                    row.dailyIncome !== null &&
+                    row.dailyIncome >= 0
+                );
+
+            console.log(
+                "Income records loaded:",
+                incomeData.length
+            );
+
+        } catch (incomeError) {
+
+            console.warn(
+                "Income dataset could not be loaded:",
+                incomeError
+            );
+
+            incomeData = [];
+        }
+
+
+        console.log(
+            "UNICEF records:",
+            menstrualData.length
+        );
+
+        console.log(
+            "World Bank menstrual material records:",
+            worldBankData.length
+        );
+
+        console.log(
+            "Period pad records:",
+            periodPadData.length
+        );
+
+        // Initialize dashboard
+        populateCountryDropdown();
+        populateYearDropdown();
+        initializeDashboard();
+
+    } catch (error) {
+
+        console.error(
+            "Error loading dashboard datasets:",
+            error
+        );
+
+        showError(
+            "Unable to load the dashboard data. " +
+            "Check your CSV filenames and GitHub paths."
+        );
+    }
+}
+
+
+// ==========================================
+// 5. YEAR SELECTOR
 // ==========================================
 
 function populateYearDropdown() {
 
     const yearSelect =
         document.getElementById("year-select");
+
     const indicator =
         document.getElementById("indicator-select").value;
+
     const indicatorConfig =
         indicators[indicator];
 
@@ -342,21 +361,26 @@ function populateYearDropdown() {
         return;
     }
 
-    const sourceData = getIndicatorSourceData(indicatorConfig);
+    const sourceData =
+        getIndicatorSourceData(indicatorConfig);
 
-    // Include only years with a value for the selected indicator.
+    // Find years with valid values
     const years = [
-        ...new Set(
-            sourceData
-                .filter(row => {
 
-                    return isValidIndicatorRow(
+        ...new Set(
+
+            sourceData
+
+                .filter(row =>
+                    isValidIndicatorRow(
                         row,
                         indicatorConfig
-                    );
-                })
+                    )
+                )
+
                 .map(row => row.year)
         )
+
     ].sort((a, b) => b - a);
 
     yearSelect.innerHTML = "";
@@ -367,49 +391,40 @@ function populateYearDropdown() {
             document.createElement("option");
 
         option.value = "";
-        option.textContent = "No data years available";
+
+        option.textContent =
+            "No data years available";
+
         yearSelect.appendChild(option);
+
         selectedYear = null;
+
         return;
     }
 
-    // Populate the dropdown
     years.forEach(year => {
 
         const option =
             document.createElement("option");
 
         option.value = String(year);
+
         option.textContent = String(year);
 
         yearSelect.appendChild(option);
     });
 
-    // Keep the selected year if available; otherwise use the latest year.
+    // Keep previous year if available
     selectedYear = years.includes(selectedYear)
         ? selectedYear
         : years[0];
 
     yearSelect.value = String(selectedYear);
-
-    // Handle year changes
-    yearSelect.addEventListener("change", event => {
-
-        selectedYear = Number(event.target.value);
-
-        console.log(
-            "Selected year:",
-            selectedYear
-        );
-
-        updateMap();
-        updateSelectedCountry();
-    });
 }
 
 
 // ==========================================
-// 5. COUNTRY SELECTOR
+// 6. COUNTRY SELECTOR
 // ==========================================
 
 function populateCountryDropdown() {
@@ -417,14 +432,23 @@ function populateCountryDropdown() {
     const countrySelect =
         document.getElementById("country-select");
 
-    // Use ISO3 codes to identify unique countries
     const countryMap = new Map();
 
-    [menstrualData, worldBankData, periodPadData].forEach(sourceData => {
+    // Preserve existing country sources
+    [
+        menstrualData,
+        worldBankData,
+        periodPadData,
+        incomeData
+    ].forEach(sourceData => {
 
         sourceData.forEach(row => {
 
-            if (!countryMap.has(row.iso3)) {
+            if (
+                row.iso3 &&
+                !countryMap.has(row.iso3)
+            ) {
+
                 countryMap.set(
                     row.iso3,
                     row.country
@@ -433,13 +457,11 @@ function populateCountryDropdown() {
         });
     });
 
-    // Sort countries alphabetically
     const countries = [
         ...countryMap.entries()
-    ].sort((a, b) => {
-
-        return a[1].localeCompare(b[1]);
-    });
+    ].sort((a, b) =>
+        a[1].localeCompare(b[1])
+    );
 
     countrySelect.innerHTML =
         '<option value="">Choose a country</option>';
@@ -450,21 +472,16 @@ function populateCountryDropdown() {
             document.createElement("option");
 
         option.value = iso3;
+
         option.textContent = name;
 
         countrySelect.appendChild(option);
-    });
-
-    // Handle dropdown selection
-    countrySelect.addEventListener("change", event => {
-
-        selectCountry(event.target.value);
     });
 }
 
 
 // ==========================================
-// 6. INITIALIZE DASHBOARD EVENTS
+// 7. INITIALIZE DASHBOARD EVENTS
 // ==========================================
 
 function initializeDashboard() {
@@ -472,12 +489,38 @@ function initializeDashboard() {
     const indicatorSelect =
         document.getElementById("indicator-select");
 
+    const yearSelect =
+        document.getElementById("year-select");
+
+    const countrySelect =
+        document.getElementById("country-select");
+
+
     indicatorSelect.addEventListener("change", () => {
 
         populateYearDropdown();
+
         updateMap();
+
         updateSelectedCountry();
     });
+
+
+    yearSelect.addEventListener("change", event => {
+
+        selectedYear = Number(event.target.value);
+
+        updateMap();
+
+        updateSelectedCountry();
+    });
+
+
+    countrySelect.addEventListener("change", event => {
+
+        selectCountry(event.target.value);
+    });
+
 
     clearCountryStats();
 
@@ -486,11 +529,9 @@ function initializeDashboard() {
 
 
 // ==========================================
-// 7. DATA HELPER FUNCTIONS
+// 8. DATA HELPER FUNCTIONS
 // ==========================================
 
-// Convert values safely.
-// Missing values remain missing, NOT zero.
 function getNumericValue(value) {
 
     if (
@@ -503,24 +544,27 @@ function getNumericValue(value) {
 
     const number = Number(value);
 
-    if (!Number.isFinite(number)) {
-        return null;
-    }
-
-    return number;
+    return Number.isFinite(number)
+        ? number
+        : null;
 }
+
 
 function getIndicatorSourceData(indicatorConfig) {
 
     switch (indicatorConfig.dataSource) {
+
         case "worldBank":
             return worldBankData;
+
         case "periodPads":
             return periodPadData;
+
         default:
             return menstrualData;
     }
 }
+
 
 function isValidIndicatorRow(row, indicatorConfig) {
 
@@ -533,19 +577,19 @@ function isValidIndicatorRow(row, indicatorConfig) {
 
         const value = getNumericValue(row[field]);
 
+        const maxValue =
+            indicatorConfig.maxValues?.[field] ??
+            indicatorConfig.maxValue;
+
         return (
             value !== null &&
             value >= 0 &&
-            value <= (
-                indicatorConfig.maxValues?.[field] ??
-                indicatorConfig.maxValue
-            )
+            value <= maxValue
         );
     });
 }
 
 
-// Format data as percentage
 function formatPercentage(value) {
 
     const number = getNumericValue(value);
@@ -561,28 +605,128 @@ function formatPercentage(value) {
     return number.toFixed(1) + "%";
 }
 
-function formatCurrency(value, decimals) {
+
+function formatCurrency(value, decimals = 2) {
 
     const number = getNumericValue(value);
 
-    if (number === null || number < 0) {
+    if (
+        number === null ||
+        number < 0
+    ) {
         return "No data";
     }
 
     return new Intl.NumberFormat("en-US", {
+
         style: "currency",
         currency: "USD",
+
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals
+
     }).format(number);
 }
 
 
-// Get records for the currently selected year
+// ==========================================
+// 9. NEW: INCOME LOOKUP FUNCTIONS
+// ==========================================
+
+// Match income using ISO3 country codes.
+//
+// Use the latest available observation
+// on or before the selected year.
+//
+// Maximum fallback: 5 years.
+//
+// The actual income observation year
+// will always be displayed.
+
+function getIncomeForCountry(iso3, year) {
+
+    if (
+        !iso3 ||
+        !Number.isFinite(Number(year))
+    ) {
+        return null;
+    }
+
+    const targetYear = Number(year);
+
+    const matches = incomeData
+
+        .filter(row =>
+
+            row.iso3 === iso3 &&
+
+            row.year <= targetYear &&
+
+            row.year >= targetYear - 5 &&
+
+            row.dailyIncome !== null &&
+
+            Number.isFinite(row.dailyIncome)
+
+        )
+
+        .sort((a, b) => b.year - a.year);
+
+    return matches.length > 0
+        ? matches[0]
+        : null;
+}
+
+
+// Format income in 2021 international dollars
+function formatIncome(value) {
+
+    const number = getNumericValue(value);
+
+    if (
+        number === null ||
+        number < 0
+    ) {
+        return "No data";
+    }
+
+    return number.toFixed(2) + " intl$/day";
+}
+
+
+// Build the income portion of a tooltip
+function getIncomeTooltip(iso3, year) {
+
+    const income =
+        getIncomeForCountry(iso3, year);
+
+    if (!income) {
+
+        return (
+            "Avg. income/consumption: No data<br>" +
+            "Income data year: Unavailable"
+        );
+    }
+
+    return (
+        "Avg. income/consumption: " +
+        formatIncome(income.dailyIncome) +
+        "<br>" +
+        "Income data year: " +
+        income.year
+    );
+}
+
+
+// ==========================================
+// 10. YEAR DATA FUNCTIONS
+// ==========================================
+
 function getYearData() {
 
     const indicator =
         document.getElementById("indicator-select").value;
+
     const indicatorConfig =
         indicators[indicator];
 
@@ -590,30 +734,31 @@ function getYearData() {
         return [];
     }
 
-    const sourceData = getIndicatorSourceData(indicatorConfig);
+    const sourceData =
+        getIndicatorSourceData(indicatorConfig);
 
-    return sourceData.filter(row => {
-
-        return row.year === selectedYear;
-    });
+    return sourceData.filter(row =>
+        row.year === selectedYear
+    );
 }
 
 
-// Find a country in the selected year
-function findCountry(iso3, sourceData = getYearData()) {
+function findCountry(
+    iso3,
+    sourceData = getYearData()
+) {
 
-    return sourceData.find(row => {
+    return sourceData.find(row =>
 
-        return (
-            row.iso3 === iso3 &&
-            row.year === selectedYear
-        );
-    });
+        row.iso3 === iso3 &&
+
+        row.year === selectedYear
+    );
 }
 
 
 // ==========================================
-// 8. SELECT A COUNTRY
+// 11. SELECT COUNTRY
 // ==========================================
 
 function selectCountry(iso3) {
@@ -628,7 +773,7 @@ function selectCountry(iso3) {
 
 
 // ==========================================
-// 9. UPDATE SELECTED COUNTRY
+// 12. UPDATE SELECTED COUNTRY
 // ==========================================
 
 function updateSelectedCountry() {
@@ -636,19 +781,43 @@ function updateSelectedCountry() {
     if (!selectedCountry) {
 
         clearCountryStats();
+
         return;
     }
 
     const projectCountry =
-        findCountry(selectedCountry, menstrualData);
-    const worldBankCountry =
-        findCountry(selectedCountry, worldBankData);
-    const periodPadCountry =
-        findCountry(selectedCountry, periodPadData);
+        findCountry(
+            selectedCountry,
+            menstrualData
+        );
 
-    if (!projectCountry && !worldBankCountry && !periodPadCountry) {
+    const worldBankCountry =
+        findCountry(
+            selectedCountry,
+            worldBankData
+        );
+
+    const periodPadCountry =
+        findCountry(
+            selectedCountry,
+            periodPadData
+        );
+
+    const incomeCountry =
+        getIncomeForCountry(
+            selectedCountry,
+            selectedYear
+        );
+
+    if (
+        !projectCountry &&
+        !worldBankCountry &&
+        !periodPadCountry &&
+        !incomeCountry
+    ) {
 
         showMissingCountryData();
+
         return;
     }
 
@@ -661,7 +830,7 @@ function updateSelectedCountry() {
 
 
 // ==========================================
-// 10. UPDATE COUNTRY STATISTICS
+// 13. UPDATE COUNTRY STATISTICS
 // ==========================================
 
 function updateCountryStats(
@@ -673,104 +842,157 @@ function updateCountryStats(
     document.getElementById(
         "selected-country-name"
     ).textContent =
+
         projectCountry?.country ||
+
         worldBankCountry?.country ||
+
         periodPadCountry?.country ||
+
+        document.getElementById(
+            "country-select"
+        ).selectedOptions[0]?.textContent ||
+
         "Selected country";
+
 
     document.getElementById(
         "data-year"
     ).textContent =
         `Selected data year: ${selectedYear}`;
 
-    // Existing project dataset indicators
-    document.getElementById(
-        "materials-value"
-    ).textContent = formatPercentage(
-        projectCountry?.materials_total
+
+    // UNICEF data
+
+    setText(
+        "materials-value",
+        formatPercentage(
+            projectCountry?.materials_total
+        )
     );
 
-    document.getElementById(
-        "private-value"
-    ).textContent = formatPercentage(
-        projectCountry?.private_total
+    setText(
+        "private-value",
+        formatPercentage(
+            projectCountry?.private_total
+        )
     );
 
-    document.getElementById(
-        "participation-value"
-    ).textContent = formatPercentage(
-        projectCountry?.participation_total
+    setText(
+        "participation-value",
+        formatPercentage(
+            projectCountry?.participation_total
+        )
     );
 
-    // Separately sourced World Bank indicator
-    document.getElementById(
-        "world-bank-materials-value"
-    ).textContent = formatPercentage(
-        worldBankCountry?.value
+
+    // World Bank menstrual material use
+
+    setText(
+        "world-bank-materials-value",
+        formatPercentage(
+            worldBankCountry?.value
+        )
     );
 
-    document.getElementById(
-        "pad-price-value"
-    ).textContent = formatCurrency(
-        periodPadCountry?.pricePerPad,
-        3
+
+    // Period pad prices
+
+    setText(
+        "pad-price-value",
+        formatCurrency(
+            periodPadCountry?.pricePerPad,
+            3
+        )
     );
 
-    document.getElementById(
-        "pad-lifetime-cost-value"
-    ).textContent = formatCurrency(
-        periodPadCountry?.lifetimeCost,
-        0
+    setText(
+        "pad-lifetime-cost-value",
+        formatCurrency(
+            periodPadCountry?.lifetimeCost,
+            0
+        )
+    );
+
+
+    // Optional income card support.
+    // This will only display if these IDs
+    // are later added to index.html.
+
+    const income =
+        getIncomeForCountry(
+            selectedCountry,
+            selectedYear
+        );
+
+    setText(
+        "income-value",
+        income
+            ? formatIncome(income.dailyIncome)
+            : "No data"
+    );
+
+    setText(
+        "income-year",
+        income
+            ? `Income data year: ${income.year}`
+            : "Income data year: Unavailable"
     );
 }
 
 
 // ==========================================
-// 11. CLEAR COUNTRY STATISTICS
+// 14. SAFE TEXT UPDATE
+// ==========================================
+
+function setText(id, value) {
+
+    const element =
+        document.getElementById(id);
+
+    if (element) {
+        element.textContent = value;
+    }
+}
+
+
+// ==========================================
+// 15. CLEAR COUNTRY STATISTICS
 // ==========================================
 
 function clearCountryStats() {
 
-    document.getElementById(
-        "selected-country-name"
-    ).textContent =
-        "Select a country to explore its data";
+    setText(
+        "selected-country-name",
+        "Select a country to explore its data"
+    );
 
-    document.getElementById(
-        "data-year"
-    ).textContent =
+    setText(
+        "data-year",
         selectedYear !== null
             ? `Selected year: ${selectedYear}`
-            : "";
+            : ""
+    );
 
-    document.getElementById(
-        "materials-value"
-    ).textContent = "--";
+    [
+        "materials-value",
+        "private-value",
+        "participation-value",
+        "world-bank-materials-value",
+        "pad-price-value",
+        "pad-lifetime-cost-value",
+        "income-value"
+    ].forEach(id => {
 
-    document.getElementById(
-        "private-value"
-    ).textContent = "--";
+        setText(id, "--");
+    });
 
-    document.getElementById(
-        "participation-value"
-    ).textContent = "--";
-
-    document.getElementById(
-        "world-bank-materials-value"
-    ).textContent = "--";
-
-    document.getElementById(
-        "pad-price-value"
-    ).textContent = "--";
-
-    document.getElementById(
-        "pad-lifetime-cost-value"
-    ).textContent = "--";
+    setText("income-year", "");
 }
 
 
 // ==========================================
-// 12. HANDLE MISSING COUNTRY DATA
+// 16. HANDLE MISSING COUNTRY DATA
 // ==========================================
 
 function showMissingCountryData() {
@@ -779,17 +1001,18 @@ function showMissingCountryData() {
         document.getElementById("country-select");
 
     const countryName =
-        countrySelect.selectedOptions[0]?.textContent
-        || "Selected country";
+        countrySelect.selectedOptions[0]?.textContent ||
+        "Selected country";
 
-    document.getElementById(
-        "selected-country-name"
-    ).textContent = countryName;
+    setText(
+        "selected-country-name",
+        countryName
+    );
 
-    document.getElementById(
-        "data-year"
-    ).textContent =
-        `No estimate available for ${selectedYear}`;
+    setText(
+        "data-year",
+        `No matching menstrual health or pad data for ${selectedYear}`
+    );
 
     [
         "materials-value",
@@ -797,17 +1020,22 @@ function showMissingCountryData() {
         "participation-value",
         "world-bank-materials-value",
         "pad-price-value",
-        "pad-lifetime-cost-value"
+        "pad-lifetime-cost-value",
+        "income-value"
     ].forEach(id => {
 
-        document.getElementById(id)
-            .textContent = "No data";
+        setText(id, "No data");
     });
+
+    setText(
+        "income-year",
+        "Income data year: Unavailable"
+    );
 }
 
 
 // ==========================================
-// 13. INTERACTIVE WORLD MAP
+// 17. INTERACTIVE WORLD MAP
 // ==========================================
 
 function updateMap() {
@@ -827,22 +1055,87 @@ function updateMap() {
         return;
     }
 
-    // Step 1: Filter to selected year
+
+    // ----------------------------------
+    // Filter data for selected year
+    // ----------------------------------
+
     const yearData = getYearData();
 
-    // Step 2: Keep only valid indicator values
     const validCountries = yearData.filter(row =>
-        isValidIndicatorRow(row, indicatorConfig)
+        isValidIndicatorRow(
+            row,
+            indicatorConfig
+        )
     );
 
-    // Step 3: Update reporting labels
+
+    // ----------------------------------
+    // Update labels
+    // ----------------------------------
+
     updateMapLabels(
         indicatorConfig.label,
         yearData.length,
         validCountries.length
     );
 
-    // Step 4: Prepare Plotly data
+
+    // ----------------------------------
+    // Create tooltip content
+    // ----------------------------------
+
+    const isPadMap =
+        indicatorConfig.dataSource === "periodPads";
+
+
+    const tooltipData = validCountries.map(row => {
+
+        if (isPadMap) {
+
+            const price =
+                formatCurrency(row.pricePerPad, 3);
+
+            const lifetime =
+                formatCurrency(row.lifetimeCost, 0);
+
+            const incomeTooltip =
+                getIncomeTooltip(
+                    row.iso3,
+                    row.year
+                );
+
+            return (
+                "<b>" + row.country + "</b><br>" +
+                "Cheapest pad: " + price + "<br>" +
+                "Estimated lifetime cost: " +
+                lifetime + "<br>" +
+                "Pad data year: " + row.year + "<br>" +
+                incomeTooltip
+            );
+        }
+
+        const value =
+            getNumericValue(
+                row[indicatorConfig.field]
+            );
+
+        return (
+            "<b>" + row.country + "</b><br>" +
+            indicatorConfig.label +
+            ": " +
+            value.toFixed(1) +
+            "%<br>" +
+            "Data year: " +
+            row.year
+        );
+    });
+
+
+    // ----------------------------------
+    // Plotly choropleth
+    // ----------------------------------
+
     const mapData = [{
 
         type: "choropleth",
@@ -854,20 +1147,20 @@ function updateMap() {
         ),
 
         z: validCountries.map(
-            row => getNumericValue(row[indicatorConfig.field])
-        ),
-
-        customdata: validCountries.map(row =>
-            indicatorConfig.dataSource === "periodPads"
-                ? getNumericValue(row.lifetimeCost)
-                : null
+            row => getNumericValue(
+                row[indicatorConfig.field]
+            )
         ),
 
         text: validCountries.map(
             row => row.country
         ),
 
+        // Custom tooltip text
+        customdata: tooltipData,
+
         zmin: 0,
+
         zmax: indicatorConfig.maxValue,
 
         colorscale: [
@@ -879,17 +1172,26 @@ function updateMap() {
         ],
 
         colorbar: {
+
             title: {
-                text: indicatorConfig.currency ? "USD" : "%"
+                text: indicatorConfig.currency
+                    ? "USD"
+                    : "%"
             },
 
-            tickprefix: indicatorConfig.currency ? "$" : "",
-            ticksuffix: indicatorConfig.currency ? "" : "%",
+            tickprefix:
+                indicatorConfig.currency ? "$" : "",
+
+            ticksuffix:
+                indicatorConfig.currency ? "" : "%",
+
             thickness: 15,
+
             len: 0.75
         },
 
         marker: {
+
             line: {
                 color: "#ffffff",
                 width: 0.4
@@ -897,22 +1199,18 @@ function updateMap() {
         },
 
         hovertemplate:
-            "<b>%{text}</b><br>" +
-            (indicatorConfig.currency
-                ? "Cheapest pad: $%{z:.3f}<br>" +
-                    "Estimated lifetime cost: $%{customdata:,.0f}<br>"
-                : indicatorConfig.label +
-                    ": %{z:.1f}%<br>") +
-            "Data year: " +
-            selectedYear +
-            "<extra></extra>"
+            "%{customdata}<extra></extra>"
     }];
 
 
-    // Step 5: Map layout
+    // ----------------------------------
+    // Map layout
+    // ----------------------------------
+
     const layout = {
 
         title: {
+
             text:
                 `${indicatorConfig.label} — ${selectedYear}`,
 
@@ -925,6 +1223,7 @@ function updateMap() {
         },
 
         geo: {
+
             scope: "world",
 
             projection: {
@@ -932,6 +1231,7 @@ function updateMap() {
             },
 
             showframe: false,
+
             showcoastlines: true,
             coastlinecolor: "#e5dce5",
 
@@ -946,6 +1246,7 @@ function updateMap() {
         },
 
         paper_bgcolor: "#fdfbfd",
+
         plot_bgcolor: "#fdfbfd",
 
         margin: {
@@ -959,50 +1260,59 @@ function updateMap() {
     };
 
 
-    // Step 6: Plotly configuration
     const plotConfig = {
 
         responsive: true,
+
         displaylogo: false,
+
         displayModeBar: true
     };
 
 
-    // Step 7: Render map
+    // ----------------------------------
+    // Render map
+    // ----------------------------------
+
     Plotly.react(
         "world-map",
         mapData,
         layout,
         plotConfig
-    ).then(() => {
+    )
+
+    .then(() => {
 
         const mapElement =
             document.getElementById("world-map");
 
-        // Prevent duplicate click listeners
+        // Remove old click listener
         mapElement.removeAllListeners(
             "plotly_click"
         );
 
-        // Handle clicks on countries
+        // Select country when clicked
         mapElement.on(
             "plotly_click",
             event => {
 
-                const point = event.points[0];
+                const point =
+                    event.points[0];
 
                 if (
                     point &&
                     point.location
                 ) {
+
                     selectCountry(
                         point.location
                     );
                 }
             }
         );
+    })
 
-    }).catch(error => {
+    .catch(error => {
 
         console.error(
             "Map rendering error:",
@@ -1017,7 +1327,7 @@ function updateMap() {
 
 
 // ==========================================
-// 14. UPDATE YEAR AND COVERAGE LABELS
+// 18. UPDATE MAP LABELS
 // ==========================================
 
 function updateMapLabels(
@@ -1025,33 +1335,46 @@ function updateMapLabels(
     totalCountries,
     validCountries
 ) {
+
     const indicator =
-        document.getElementById("indicator-select").value;
+        document.getElementById(
+            "indicator-select"
+        ).value;
+
     const indicatorConfig =
         indicators[indicator];
+
     const sourceLabel = {
+
         worldBank: "World Bank",
-        periodPads: "Healthnews 2024 report (IBMNC)",
-        project: "Existing project dataset"
+
+        periodPads:
+            "Healthnews 2024 report (IBMNC)",
+
+        project:
+            "UNICEF/WHO JMP"
+
     }[indicatorConfig.dataSource];
 
-    document.getElementById(
-        "map-year-label"
-    ).textContent =
-        `Displaying ${selectedYear} data from ${sourceLabel}`;
 
-    document.getElementById(
-        "map-coverage"
-    ).textContent =
+    setText(
+        "map-year-label",
+        `Displaying ${selectedYear} data from ${sourceLabel}`
+    );
+
+    setText(
+        "map-coverage",
+
         `${validCountries} of ${totalCountries} ` +
-        `countries/territories with records ` +
-        `for ${selectedYear} have available ` +
-        `${indicatorLabel.toLowerCase()} data.`;
+        `countries/territories with records for ` +
+        `${selectedYear} have available ` +
+        `${indicatorLabel.toLowerCase()} data.`
+    );
 }
 
 
 // ==========================================
-// 15. ERROR HANDLING
+// 19. ERROR HANDLING
 // ==========================================
 
 function showError(message) {
@@ -1067,7 +1390,9 @@ function showError(message) {
     errorMessage.textContent = message;
 
     errorMessage.style.color = "#a12350";
+
     errorMessage.style.padding = "30px";
+
     errorMessage.style.textAlign = "center";
 
     mapElement.appendChild(errorMessage);
