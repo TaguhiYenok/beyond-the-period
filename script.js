@@ -708,7 +708,7 @@ function getIncomeTooltip(iso3, year) {
     }
 
     return (
-        "Avg. income/consumption: " +
+        "Avg. daily income/consumption: " +
         formatIncome(income.dailyIncome) +
         "<br>" +
         "Income data year: " +
