@@ -289,11 +289,13 @@ a:hover {
 }
 
 .stat-value {
+    display: block;
     font-size: 2.5rem;
     font-weight: 700;
     color: var(--primary);
     line-height: 1.2;
-    margin-bottom: 15px;
+    margin: 0 0 15px;
+    font-family: inherit;
 }
 
 .stat-description {
@@ -308,7 +310,7 @@ a:hover {
 
 .period-pad-metrics {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
 }
 
@@ -454,7 +456,7 @@ a:hover {
     }
 
     .period-pad-metrics {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0;
     }
 
