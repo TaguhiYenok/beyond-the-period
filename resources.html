@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Take action against period poverty: donate period products, volunteer, advocate for policy change, and explore menstrual health education.">
+    <title>Take Action &amp; Resources | Beyond the Period</title>
+
+    <!-- Reuse existing project stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+    <header class="header">
+        <div class="container">
+            <h1>Beyond the Period</h1>
+            <p>Mapping Global Menstrual Health Inequality</p>
+
+            <nav class="main-nav" aria-label="Primary navigation">
+                <a href="index.html">Dashboard</a>
+                <a href="resources.html" class="active" aria-current="page">Take Action &amp; Resources</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =====================================
+         INTRODUCTION
+    ====================================== -->
+    <section class="introduction container">
+        <h2>Take Action for Menstrual Equity</h2>
+        <p>
+            Data helps reveal where menstrual health gaps exist, but addressing period poverty requires collective action.
+            Explore vetted organizations, advocacy toolkits, volunteer opportunities, and educational guides below.
+        </p>
+    </section>
+
+    <!-- =====================================
+         MAIN RESOURCES DIRECTORY
+    ====================================== -->
+    <main class="dashboard container">
+
+        <!-- TAB NAVIGATION BAR -->
+        <div class="resource-tabs" role="tablist" aria-label="Resource categories">
+            <button class="tab-btn active"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="panel-donate"
+                    id="tab-donate"
+                    data-target="panel-donate">
+                Donate &amp; Fund Products
+            </button>
+
+            <button class="tab-btn"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-volunteer"
+                    id="tab-volunteer"
+                    data-target="panel-volunteer">
+                Volunteer &amp; Supply Drives
+            </button>
+
+            <button class="tab-btn"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-advocacy"
+                    id="tab-advocacy"
+                    data-target="panel-advocacy">
+                Advocacy &amp; Policy
+            </button>
+
+            <button class="tab-btn"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-education"
+                    id="tab-education"
+                    data-target="panel-education">
+                Education &amp; Global WASH
+            </button>
+
+            <button class="tab-btn"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-find-help"
+                    id="tab-find-help"
+                    data-target="panel-find-help">
+                Find Free Supplies
+            </button>
+        </div>
+
+        <!-- =================================
+             TAB 1: DONATE & FUND PRODUCTS
+        ================================== -->
+        <section id="panel-donate"
+                 class="tab-panel active"
+                 role="tabpanel"
+                 aria-labelledby="tab-donate">
+
+            <div class="panel-header">
+                <h3>Nonprofits Providing Menstrual Products</h3>
+                <p>
+                    Financial contributions help organizations purchase products in bulk at wholesale rates and distribute
+                    reusable or disposable supplies to underserved communities worldwide.
+                </p>
+            </div>
+
+            <!-- FILTER DROPDOWN -->
+            <div class="filter-group country-filter-group">
+                <label for="filter-donate">Filter by Country:</label>
+                <select id="filter-donate" class="country-filter" data-panel="panel-donate">
+                    <option value="all">All</option>
+                </select>
+            </div>
+
+            <div class="resource-grid">
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>Days for Girls International</h4>
+                    <p>
+                        Increases access to menstrual care and health education by developing global partnerships,
+                        cultivating social enterprises, and distributing washable, long-lasting pad kits.
+                    </p>
+                    <a href="https://www.daysforgirls.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit Days for Girls &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="United States,Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">United States</span>
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>PERIOD. The Menstrual Movement</h4>
+                    <p>
+                        Works to eradicate period poverty and stigma through service, education, and advocacy,
+                        distributing millions of period products through community partners.
+                    </p>
+                    <a href="https://period.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit PERIOD. &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="United States">
+                    <div class="tag-container">
+                        <span class="resource-tag">United States</span>
+                    </div>
+                    <h4>Alliance for Period Supplies</h4>
+                    <p>
+                        A national network of over 130 allied programs that collect, warehouse, and distribute
+                        menstrual products to low-income individuals across the United States.
+                    </p>
+                    <a href="https://allianceforperiodsupplies.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit Alliance for Period Supplies &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>UNFPA (United Nations Population Fund)</h4>
+                    <p>
+                        Distributes dignity kits containing menstrual pads, soap, and hygiene essentials to women and
+                        girls affected by humanitarian crises, conflict, and natural disasters.
+                    </p>
+                    <a href="https://www.unfpa.org/menstruation" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit UNFPA Menstrual Health &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>The Cup Effect</h4>
+                    <p>
+                        Provides sustainable menstrual cups and puberty education to communities with limited access
+                        to sanitation and disposable products.
+                    </p>
+                    <a href="https://www.thecupeffect.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit The Cup Effect &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Australia,Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Australia</span>
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>Share the Dignity</h4>
+                    <p>
+                        Works to make a real, on-the-ground difference for women and girls experiencing homelessness,
+                        domestic violence, or poverty by funding free vending machines and product drives.
+                    </p>
+                    <a href="https://www.sharethedignity.org.au/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit Share the Dignity &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>Pad Project</h4>
+                    <p>
+                        Partners with grassroots organizations worldwide to fund pad-making machines, distribute
+                        biodegradable pads, and support local micro-enterprises.
+                    </p>
+                    <a href="https://thepadproject.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit The Pad Project &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="United States">
+                    <div class="tag-container">
+                        <span class="resource-tag">United States</span>
+                    </div>
+                    <h4>I Support the Girls</h4>
+                    <p>
+                        Collects and distributes essential items (such as bras, underwear, and menstrual hygiene
+                        products) to people experiencing homelessness, impoverishment, or distress.
+                    </p>
+                    <a href="https://isupportthegirls.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit I Support the Girls &rarr;
+                    </a>
+                </article>
+                
+                <article class="resource-card" data-countries="Kenya,Uganda,Tanzania">
+                    <div class="tag-container">
+                        <span class="resource-tag">Kenya</span>
+                        <span class="resource-tag">Uganda</span>
+                        <span class="resource-tag">Tanzania</span>
+                    </div>
+                    <h4>Huru International</h4>
+                    <p>
+                        Delivers free, locally produced reusable sanitary pad kits alongside comprehensive sexual and
+                        reproductive health education to girls in underserved schools across East Africa.
+                    </p>
+                    <a href="https://www.huruinternational.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit Huru International &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Kenya">
+                    <div class="tag-container">
+                        <span class="resource-tag">Kenya</span>
+                    </div>
+                    <h4>ZanaAfrica Foundation</h4>
+                    <p>
+                        Equips adolescent girls in Kenya with sanitary pads, reproductive health comics, and safe-space
+                        mentorship programs so menstruation never interrupts their education.
+                    </p>
+                    <a href="https://www.zanaafrica.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit ZanaAfrica &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="India">
+                    <div class="tag-container">
+                        <span class="resource-tag">India</span>
+                    </div>
+                    <h4>Myna Mahila Foundation</h4>
+                    <p>
+                        Empowers women in Mumbai's urban settlements to manufacture low-cost sanitary pads and sell
+                        them door-to-door while breaking menstrual taboos in their communities.
+                    </p>
+                    <a href="https://mynamahila.com/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit Myna Mahila Foundation &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>The MoonCatcher Project</h4>
+                    <p>
+                        Provides removable, waterproof menstrual kits made in partnership with local sewing guilds in
+                        Kenya, Malawi, and Uganda so girls can stay in school year-round.
+                    </p>
+                    <a href="https://www.mooncatcher.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit The MoonCatcher Project &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Turkey">
+                    <div class="tag-container">
+                        <span class="resource-tag">Turkey</span>
+                    </div>
+                    <h4>We Need to Talk (Konuşmamız Gerek)</h4>
+                    <p>
+                        Provides menstrual products and safe, stigma-free health workshops to seasonal agricultural
+                        workers, Syrian refugees, and youth in remote communities across Turkey.
+                    </p>
+                    <a href="https://konusmamizgerek.org/en/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit We Need to Talk &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>The Pachamama Project</h4>
+                    <p>
+                        Coordinates global volunteer networks to sew and distribute reusable pads that last up to five
+                        years to refugees and displaced communities across Lebanon, Greece, Uganda, and beyond.
+                    </p>
+                    <a href="https://www.thepachamamaproject.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit The Pachamama Project &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="South Africa">
+                    <div class="tag-container">
+                        <span class="resource-tag">South Africa</span>
+                    </div>
+                    <h4>Project Dignity (Subz Pants &amp; Pads)</h4>
+                    <p>
+                        Distributes reusable, eco-friendly sanitary pads and underwear alongside puberty education to
+                        schoolgirls in rural and low-income communities across South Africa.
+                    </p>
+                    <a href="https://www.projectdignity.org.za/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit Project Dignity &rarr;
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- =================================
+             TAB 2: VOLUNTEER & SUPPLY DRIVES
+        ================================== -->
+        <section id="panel-volunteer"
+                 class="tab-panel"
+                 role="tabpanel"
+                 aria-labelledby="tab-volunteer"
+                 hidden>
+
+            <div class="panel-header">
+                <h3>Volunteer Opportunities &amp; Local Supply Drives</h3>
+                <p>
+                    Get hands-on by hosting a period product drive at your school or workplace, sewing reusable kits,
+                    or volunteering at a local supply bank.
+                </p>
+            </div>
+
+            <!-- FILTER DROPDOWN -->
+            <div class="filter-group country-filter-group">
+                <label for="filter-volunteer">Filter by Country / Region:</label>
+                <select id="filter-volunteer" class="country-filter" data-panel="panel-volunteer">
+                    <option value="all">All Regions / Countries</option>
+                </select>
+            </div>
+
+            <div class="resource-grid">
+                <article class="resource-card" data-countries="United States">
+                    <div class="tag-container">
+                        <span class="resource-tag">United States</span>
+                    </div>
+                    <h4>Start or Join a PERIOD. Chapter</h4>
+                    <p>
+                        Students and community members can register a local chapter to run supply drives, host
+                        packing parties, and advocate for free campus dispensers.
+                    </p>
+                    <a href="https://period.org/chapters" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Explore PERIOD. Chapters &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>Days for Girls Volunteer Teams</h4>
+                    <p>
+                        Join a local chapter or team to sew washable menstrual pads, assemble drawstring bags, or
+                        help coordinate community fundraising events.
+                    </p>
+                    <a href="https://www.daysforgirls.org/volunteer/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Find a Volunteer Team &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="United States">
+                    <div class="tag-container">
+                        <span class="resource-tag">United States</span>
+                    </div>
+                    <h4>Helping Women Period</h4>
+                    <p>
+                        Provides step-by-step instructions, flyers, and checklists for organizing a menstrual product
+                        collection drive in your neighborhood, office, or university.
+                    </p>
+                    <a href="https://www.helpingwomenperiod.org/host-a-drive/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Get Drive Toolkit &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="United States">
+                    <div class="tag-container">
+                        <span class="resource-tag">United States</span>
+                    </div>
+                    <h4>I Support the Girls</h4>
+                    <p>
+                        Find an affiliate coordinator near you to volunteer sorting donations or drop off unopened
+                        boxes of tampons, pads, and liners.
+                    </p>
+                    <a href="https://isupportthegirls.org/locations/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Find Local Affiliates &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>VolunteerMatch</h4>
+                    <p>
+                        Search in-person and remote volunteer opportunities (grant writing, social media, logistics)
+                        supporting women's health and period equity nonprofits.
+                    </p>
+                    <a href="https://www.volunteermatch.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Search VolunteerMatch &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>UN Volunteers (UNV)</h4>
+                    <p>
+                        Contribute research, data analysis, translation, or advocacy support remotely or on-site
+                        for UN agencies working on gender equality and WASH.
+                    </p>
+                    <a href="https://www.unv.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Explore UN Volunteers &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Uganda">
+                    <div class="tag-container">
+                        <span class="resource-tag">Uganda</span>
+                    </div>
+                    <h4>AFRIpads</h4>
+                    <p>
+                        Founded in rural Uganda, AFRIpads employs local women to manufacture high-quality reusable cloth
+                        sanitary pads distributed through schools, NGOs, and UN agencies across Africa.
+                    </p>
+                    <a href="https://www.afripads.com/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit AFRIpads &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="India,Kenya,Sierra Leone">
+                    <div class="tag-container">
+                        <span class="resource-tag">India</span>
+                        <span class="resource-tag">Kenya</span>
+                        <span class="resource-tag">Sierra Leone</span>
+                    </div>
+                    <h4>The Pad Project</h4>
+                    <p>
+                        Funds local pad-making machines and washable pad micro-enterprises in rural India, Sri Lanka,
+                        Kenya, and Sierra Leone so communities can produce and sell affordable pads locally.
+                    </p>
+                    <a href="https://thepadproject.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit The Pad Project &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Uganda">
+                    <div class="tag-container">
+                        <span class="resource-tag">Uganda</span>
+                    </div>
+                    <h4>Irise Institute East Africa</h4>
+                    <p>
+                        Supports women-led social enterprises across Uganda and East Africa that manufacture safe,
+                        affordable menstrual products and tackle period stigma in rural schools.
+                    </p>
+                    <a href="https://www.irise.org.uk/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit Irise International &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="India,Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">India</span>
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>Asan Cup</h4>
+                    <p>
+                        Designs accessible reusable menstrual cups and uses a one-for-one model to donate cups and
+                        local-language training to rural women and girls across India.
+                    </p>
+                    <a href="https://www.asancup.com/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit Asan Cup &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Rwanda">
+                    <div class="tag-container">
+                        <span class="resource-tag">Rwanda</span>
+                    </div>
+                    <h4>SHE (Sustainable Health Enterprises)</h4>
+                    <p>
+                        Helps women entrepreneurs in Rwanda manufacture affordable, biodegradable menstrual pads made
+                        from locally sourced banana plant fibers, creating jobs and reducing import costs.
+                    </p>
+                    <a href="https://sheinnovates.com/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit SHE &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Uganda">
+                    <div class="tag-container">
+                        <span class="resource-tag">Uganda</span>
+                    </div>
+                    <h4>She for She Pads</h4>
+                    <p>
+                        A Ugandan social enterprise producing reusable sanitary pads while creating sustainable
+                        employment for local women and keeping rural girls in school.
+                    </p>
+                    <a href="https://sheforshepads.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit She for She Pads &rarr;
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- =================================
+             TAB 3: ADVOCACY & POLICY
+        ================================== -->
+        <section id="panel-advocacy"
+                 class="tab-panel"
+                 role="tabpanel"
+                 aria-labelledby="tab-advocacy"
+                 hidden>
+
+            <div class="panel-header">
+                <h3>Advocacy, Policy Reform &amp; Campaign Toolkits</h3>
+                <p>
+                    Learn how to push for systemic change such as eliminating sales taxes on menstrual products
+                    ("tampon tax") and requiring free supplies in schools, shelters, and correctional facilities.
+                </p>
+            </div>
+
+            <!-- FILTER DROPDOWN -->
+            <div class="filter-group country-filter-group">
+                <label for="filter-advocacy">Filter by Country / Region:</label>
+                <select id="filter-advocacy" class="country-filter" data-panel="panel-advocacy">
+                    <option value="all">All Regions / Countries</option>
+                </select>
+            </div>
+
+            <div class="resource-grid">
+                <article class="resource-card" data-countries="United States">
+                    <div class="tag-container">
+                        <span class="resource-tag">United States</span>
+                    </div>
+                    <h4>Period Law</h4>
+                    <p>
+                        Tracks menstrual equity legislation across the United States and provides legal advocacy guides for
+                        eliminating the tampon tax and mandating free products in public schools.
+                    </p>
+                    <a href="https://www.periodlaw.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Explore Period Law &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>Menstrual Hygiene Day (MH Day)</h4>
+                    <p>
+                        A global advocacy platform bringing together nonprofits, government agencies, and individuals
+                        to break menstrual stigma and influence international policy.
+                    </p>
+                    <a href="https://www.menstrualhygieneday.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit Menstrual Hygiene Day &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>PERIOD. Advocacy &amp; Policy Hub</h4>
+                    <p>
+                        Offers downloadable advocacy toolkits, templates for contacting local representatives,
+                        and guidance on passing menstrual equity resolutions on college campuses.
+                    </p>
+                    <a href="https://period.org/advocacy" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        View Advocacy Toolkits &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>Reproductive Health Supplies Coalition (LEAP)</h4>
+                    <p>
+                        Tracks global menstrual health supply policies, market barriers, and product standards
+                        across low- and middle-income countries.
+                    </p>
+                    <a href="https://leap.rhsupplies.org/menstrual-health" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit RHSC Menstrual Health &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="United States">
+                    <div class="tag-container">
+                        <span class="resource-tag">United States</span>
+                    </div>
+                    <h4>Alliance for Period Supplies</h4>
+                    <p>
+                        Provides state-by-state policy briefs and action alerts to help residents advocate for
+                        state and federal funding for period supply banks.
+                    </p>
+                    <a href="https://allianceforperiodsupplies.org/policy/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        View Policy Briefs &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>Human Rights Watch</h4>
+                    <p>
+                        Publishes investigative reports connecting lack of menstrual sanitation and products to
+                        education access, workplace equality, and human rights.
+                    </p>
+                    <a href="https://www.hrw.org/topic/womens-rights" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Read HRW Reports &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>The Pachamama Project</h4>
+                    <p>
+                        Join thousands of volunteers worldwide sewing reusable cloth pads from home using free
+                        patterns, which are then shipped to refugee camps and crisis zones.
+                    </p>
+                    <a href="https://www.thepachamamaproject.org/get-involved" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Start Sewing Pads &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>Days for Girls Volunteer Teams</h4>
+                    <p>
+                        Join or start a local volunteer team to sew washable pad components, assemble hygiene kits,
+                        and fundraise for global country offices and enterprises.
+                    </p>
+                    <a href="https://www.daysforgirls.org/volunteer/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Join a Volunteer Team &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>UN Volunteers (UNV)</h4>
+                    <p>
+                        Support UN agencies (such as UNICEF and UNFPA) remotely or on-site with data visualization,
+                        grant writing, translation, and public health outreach.
+                    </p>
+                    <a href="https://www.unv.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Explore UN Volunteers &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>The Pad Project</h4>
+                    <p>
+                        High school and college students can become ambassadors to raise awareness, host screenings,
+                        and fund pad-making machines for partner communities in South Asia and Africa.
+                    </p>
+                    <a href="https://thepadproject.org/ambassadors/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Apply as an Ambassador &rarr;
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- =================================
+             TAB 4: EDUCATION & GLOBAL WASH
+        ================================== -->
+        <section id="panel-education"
+                 class="tab-panel"
+                 role="tabpanel"
+                 aria-labelledby="tab-education"
+                 hidden>
+
+            <div class="panel-header">
+                <h3>Menstrual Health Education, Research &amp; WASH</h3>
+                <p>
+                    Access evidence-based guides on menstrual health, school sanitation (Water, Sanitation, and
+                    Hygiene), and global research datasets.
+                </p>
+            </div>
+
+            <!-- FILTER DROPDOWN -->
+            <div class="filter-group country-filter-group">
+                <label for="filter-education">Filter by Country / Region:</label>
+                <select id="filter-education" class="country-filter" data-panel="panel-education">
+                    <option value="all">All Regions / Countries</option>
+                </select>
+            </div>
+
+            <div class="resource-grid">
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>UNICEF / WHO Joint Monitoring Programme (JMP)</h4>
+                    <p>
+                        The primary global database monitoring household and school drinking water, sanitation,
+                        hygiene, and menstrual health indicators.
+                    </p>
+                    <a href="https://washdata.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Explore WHO/UNICEF JMP &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>World Health Organization (WHO)</h4>
+                    <p>
+                        Provides global health definitions, statistics on menstrual hygiene gaps, and frameworks
+                        for treating menstrual health as a public health and human rights issue.
+                    </p>
+                    <a href="https://www.who.int/news-room/fact-sheets/detail/menstrual-health" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Read WHO Fact Sheet &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>Global Menstrual Collective</h4>
+                    <p>
+                        Connects researchers, practitioners, and policymakers to share evidence, standardize
+                        menstrual health metrics, and coordinate global research priorities.
+                    </p>
+                    <a href="https://www.globalmenstrualcollective.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit Global Menstrual Collective &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>UNICEF Menstrual Hygiene Guidance</h4>
+                    <p>
+                        Offers practical guidance, school curriculum resources, and community program manuals
+                        for supporting adolescent girls and boys with accurate menstrual education.
+                    </p>
+                    <a href="https://www.unicef.org/wash/menstrual-hygiene" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit UNICEF Menstrual Hygiene &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Global">
+                    <div class="tag-container">
+                        <span class="resource-tag">Global</span>
+                    </div>
+                    <h4>WaterAid </h4>
+                    <p>
+                        Comprehensive open-access training modules and manuals on building private, accessible,
+                        and female-friendly toilets and waste disposal systems.
+                    </p>
+                    <a href="https://washmatters.wateraid.org/publications/menstrual-hygiene-matters" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Read WaterAid Manual &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="United States">
+                    <div class="tag-container">
+                        <span class="resource-tag">United States</span>
+                    </div>
+                    <h4>State of the Period Study</h4>
+                    <p>
+                        Biennial research examining how period poverty and stigma impact students' attendance,
+                        confidence, and academic performance.
+                    </p>
+                    <a href="https://period.org/uploads/2025-State-of-the-Period-Study.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Read the Study &rarr;
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- =================================
+             TAB 5: FIND FREE SUPPLIES
+        ================================== -->
+        <section id="panel-find-help"
+                 class="tab-panel"
+                 role="tabpanel"
+                 aria-labelledby="tab-find-help"
+                 hidden>
+
+            <div class="panel-header">
+                <h3>Need Menstrual Supplies? Where to Find Support</h3>
+                <p>
+                    If you or someone you know needs free period products, use these directories to locate local
+                    distribution partners, food banks, and community pantries.
+                </p>
+            </div>
+
+            <!-- FILTER DROPDOWN -->
+            <div class="filter-group country-filter-group">
+                <label for="filter-find-help">Filter by Country / Region:</label>
+                <select id="filter-find-help" class="country-filter" data-panel="panel-find-help">
+                    <option value="all">All Regions / Countries</option>
+                </select>
+            </div>
+
+            <div class="resource-grid">
+                <article class="resource-card" data-countries="United States">
+                    <div class="tag-container">
+                        <span class="resource-tag">United States</span>
+                    </div>
+                    <h4>Find a Local Period Supply Bank</h4>
+                    <p>
+                        Search the Alliance for Period Supplies directory by state to locate allied nonprofits
+                        distributing free menstrual products near you.
+                    </p>
+                    <a href="https://allianceforperiodsupplies.org/allied-programs/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Search Local Programs &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="United States">
+                    <div class="tag-container">
+                        <span class="resource-tag">United States</span>
+                    </div>
+                    <h4>Feeding America</h4>
+                    <p>
+                        Many regional food banks and community pantries stock menstrual pads and tampons alongside
+                        groceries. Enter your ZIP code to find nearby pantries.
+                    </p>
+                    <a href="https://www.feedingamerica.org/find-your-local-foodbank" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Find a Food Bank &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="United States">
+                    <div class="tag-container">
+                        <span class="resource-tag">United States</span>
+                    </div>
+                    <h4>211 Essential Community Services</h4>
+                    <p>
+                        Call 211 or search online for free, confidential referrals to local shelters, hygiene
+                        pantries, health clinics, and emergency basic-needs assistance.
+                    </p>
+                    <a href="https://www.211.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Visit 211.org &rarr;
+                    </a>
+                </article>
+
+                <article class="resource-card" data-countries="Australia">
+                    <div class="tag-container">
+                        <span class="resource-tag">Australia</span>
+                    </div>
+                    <h4>Share the Dignity</h4>
+                    <p>
+                        Locate free Dignity Vending Machines installed in public restrooms, schools, and community
+                        centers across Australia.
+                    </p>
+                    <a href="https://www.sharethedignity.org.au/find-a-vending-machine" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        Find a Vending Machine &rarr;
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- =================================
+             DISCLAIMER / NOTE
+        ================================== -->
+        <section class="about-data">
+            <h3>About These Resources</h3>
+            <p>
+                External links are provided for educational and informational purposes to help visitors connect with
+                reputable menstrual health organizations. <strong>Beyond the Period</strong> is a student visualization
+                project and is not directly affiliated with the external organizations listed above.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+    <footer class="footer">
+        <p>Beyond the Period | A Student Data Visualization Project</p>
+    </footer>
+
+    <!-- =====================================
+         INTERACTIVITY & FILTER SCRIPT
+    ====================================== -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Tab switching logic
+            const tabButtons = document.querySelectorAll(".tab-btn");
+            const tabPanels = document.querySelectorAll(".tab-panel");
+
+            tabButtons.forEach((button) => {
+                button.addEventListener("click", () => {
+                    const targetId = button.getAttribute("data-target");
+
+                    tabButtons.forEach((btn) => {
+                        btn.classList.remove("active");
+                        btn.setAttribute("aria-selected", "false");
+                    });
+
+                    tabPanels.forEach((panel) => {
+                        panel.classList.remove("active");
+                        panel.hidden = true;
+                    });
+
+                    button.classList.add("active");
+                    button.setAttribute("aria-selected", "true");
+
+                    const targetPanel = document.getElementById(targetId);
+                    if (targetPanel) {
+                        targetPanel.classList.add("active");
+                        targetPanel.hidden = false;
+                    }
+                });
+            });
+
+            // Populate country filter dropdowns and handle filtering
+            tabPanels.forEach((panel) => {
+                const selectEl = panel.querySelector(".country-filter");
+                const cards = panel.querySelectorAll(".resource-card");
+
+                if (!selectEl || cards.length === 0) return;
+
+                // Collect unique countries for this tab
+                const countrySet = new Set();
+                cards.forEach((card) => {
+                    const countriesAttr = card.getAttribute("data-countries");
+                    if (countriesAttr) {
+                        countriesAttr.split(",").forEach((c) => {
+                            countrySet.add(c.trim());
+                        });
+                    }
+                });
+
+                // Populate dropdown options alphabetically
+                const sortedCountries = Array.from(countrySet).sort();
+                sortedCountries.forEach((country) => {
+                    const option = document.createElement("option");
+                    option.value = country;
+                    option.textContent = country;
+                    selectEl.appendChild(option);
+                });
+
+                // Filter cards on change
+                selectEl.addEventListener("change", (e) => {
+                    const selectedValue = e.target.value;
+
+                    cards.forEach((card) => {
+                        const countriesAttr = card.getAttribute("data-countries") || "";
+                        const cardCountries = countriesAttr.split(",").map(c => c.trim());
+
+                        if (selectedValue === "all" || cardCountries.includes(selectedValue)) {
+                            card.style.display = "";
+                        } else {
+                            card.style.display = "none";
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
