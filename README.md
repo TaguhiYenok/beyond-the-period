@@ -41,4 +41,10 @@ The MHI score is a proposed project-specific measure, not an official published 
 5. https://www.who.int/news-room/fact-sheets/detail/menstrual-health
 6. https://period.org/uploads/2025-State-of-the-Period-Study.pdf 
 7. https://www.google.com/aclk?sa=L&pf=1&ai=DChsSEwj7keGht72XAxV2OEQIHfKlN_8YACICCAEQAhoCZHo&co=1&ase=2&gclid=CjwKCAjw88HWBhA3EiwAo2Zd6BW2x2LNmFpGu4rVfwHr4uwrTjtTwnH4tA2Wgjo8joOFi6__JfQlahoC3rcQAvD_BwE&ei=_IPRasiyK-vNkPIPtbz2sAg&cid=CAASZuRod3FofNzKAa0w9FnqzyJn4SYGmATDto6PKzPIFd9j_b1zLZgK1bRVFlAH9iUrlRW3-52DONpao9y_3kk2GqazLLjkIDhUpldmIFNskXrxlb6givm5GHS2yLU_-9HVcRST8j6J3g&cce=2&category=acrcp_v1_32&sig=AOD64_23v4KjuVSoiGLmrjhyvsez50P4JQ&q&sqi=2&nis=4&adurl=https://www.netlify.com/?url%3Dhttps%253A%252F%252Fwww.netlify.com%252F%26gad_source%3D1%26gad_campaignid%3D24347653836%26gbraid%3D0AAAABE709kaNno2Eb8mno_sPAqPqciFkl%26gclid%3DCjwKCAjw88HWBhA3EiwAo2Zd6BW2x2LNmFpGu4rVfwHr4uwrTjtTwnH4tA2Wgjo8joOFi6__JfQlahoC3rcQAvD_BwE&ved=2ahUKEwjIoNuht72XAxXrJkQIHTWeHYYQ0Qx6BAgPEAE
-8. 
+8. https://data.unicef.org/resources/jmp-report-2025/?utm_source=chatgpt.com
+9. https://genderdata.worldbank.org/en/indicator/sg-mhg-umdp-zs?utm_source=chatgpt.com
+10. https://ourworldindata.org/grapher/incomes-across-distribution-wb?indicator=mean&decile=nan&period=day&survey_comparability=no_spells&utm_source=chatgpt.com
+11. https://thepadproject.org/donate/
+12. https://www.daysforgirls.org/volunteer/
+13. https://www.globalmenstrualcollective.org/?utm_source=chatgpt.com
+14. 
