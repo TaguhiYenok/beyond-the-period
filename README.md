@@ -32,3 +32,6 @@ In development — UC San Diego CSE 194 / CSE 291A course project.
 ## Methodology
 
 The MHI score is a proposed project-specific measure, not an official published index. Its methodology, data coverage, and limitations will be documented before scores are released.
+
+## Resources
+UNICEF
