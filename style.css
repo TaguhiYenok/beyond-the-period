@@ -4,7 +4,9 @@
    Global Menstrual Health Dashboard
 ======================================== */
 
-/* GLOBAL STYLES */
+/* ========================================
+   GLOBAL STYLES
+======================================== */
 
 :root {
     --primary: #8b4772;
@@ -181,8 +183,9 @@ a:hover {
     font-family: inherit;
     cursor: pointer;
 
-    transition: border-color 0.2s ease,
-                box-shadow 0.2s ease;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .filter-group select:hover {
@@ -271,8 +274,9 @@ a:hover {
     border-radius: var(--radius);
     box-shadow: var(--shadow);
 
-    transition: transform 0.2s ease,
-                box-shadow 0.2s ease;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .stat-card:hover {
@@ -296,6 +300,7 @@ a:hover {
     line-height: 1.2;
     margin: 0 0 15px;
     font-family: inherit;
+    overflow-wrap: anywhere;
 }
 
 .stat-description {
@@ -303,6 +308,8 @@ a:hover {
     color: var(--text-muted);
     margin-bottom: 0;
 }
+
+/* Period pad and income statistics */
 
 .period-pad-card {
     grid-column: span 2;
@@ -312,6 +319,10 @@ a:hover {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
+}
+
+.period-pad-metrics > div {
+    min-width: 0;
 }
 
 .period-pad-metrics .stat-value {
@@ -347,6 +358,188 @@ a:hover {
     text-underline-offset: 3px;
 }
 
+/* Prevent long CSV filenames from overflowing */
+
+.about-data code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+
+/* ========================================
+   TAKE ACTION AGAINST PERIOD POVERTY
+======================================== */
+
+.take-action {
+    margin-top: 50px;
+    padding: 35px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+/* Small introductory label */
+
+.action-eyebrow {
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+/* Section heading */
+
+.take-action h2 {
+    color: var(--primary-dark);
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+}
+
+/* Introductory description */
+
+.action-intro {
+    color: var(--text-muted);
+    max-width: 850px;
+    margin-bottom: 25px;
+    font-size: 1rem;
+}
+
+/* ========================================
+   ACTION CARD GRID
+======================================== */
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* ========================================
+   INDIVIDUAL ACTION CARDS
+======================================== */
+
+.action-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    min-height: 230px;
+    padding: 28px;
+
+    background: #fdfbfd;
+    border: 1px solid #e8dce7;
+    border-radius: 15px;
+
+    text-decoration: none;
+    color: var(--text);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+/* Hover effects */
+
+.action-card:hover {
+    transform: translateY(-4px);
+
+    border-color: var(--accent);
+    background: #fbf3f8;
+
+    box-shadow:
+        0 8px 24px rgba(80, 45, 75, 0.12);
+
+    color: var(--text);
+}
+
+/* ========================================
+   ACTION ICONS
+======================================== */
+
+.action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+
+    color: var(--primary);
+    background: var(--primary-light);
+    border-radius: 12px;
+
+    font-size: 1.6rem;
+    line-height: 1;
+
+    margin-bottom: 18px;
+}
+
+/* ========================================
+   ACTION CARD TEXT
+======================================== */
+
+.action-card h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+
+    margin-bottom: 10px;
+}
+
+.action-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+
+    margin-bottom: 20px;
+}
+
+/* ========================================
+   EXPLORE LINK
+======================================== */
+
+.action-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    margin-top: auto;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Arrow icon */
+
+.action-link span {
+    font-size: 1.25rem;
+
+    transition: transform 0.2s ease;
+}
+
+.action-card:hover .action-link span {
+    transform: translate(3px, -3px);
+}
+
+/* Keyboard focus for action cards */
+
+.action-card:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
 
 /* ========================================
    FOOTER
@@ -370,7 +563,9 @@ a:hover {
    RESPONSIVE DESIGN
 ======================================== */
 
-/* Tablets */
+/* ========================================
+   TABLETS
+======================================== */
 
 @media (max-width: 900px) {
 
@@ -389,10 +584,51 @@ a:hover {
     #world-map {
         min-height: 380px;
     }
+
+    .period-pad-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .period-pad-metrics .stat-value {
+        font-size: 1.8rem;
+    }
 }
 
 
-/* Mobile phones */
+/* ========================================
+   SMALL TABLETS
+======================================== */
+
+@media (max-width: 700px) {
+
+    .take-action {
+        padding: 22px;
+        margin-top: 35px;
+    }
+
+    .take-action h2 {
+        font-size: 1.5rem;
+    }
+
+    .action-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .action-card {
+        padding: 22px;
+        min-height: 190px;
+    }
+
+    .action-card h3 {
+        font-size: 1.2rem;
+    }
+}
+
+
+/* ========================================
+   MOBILE PHONES
+======================================== */
 
 @media (max-width: 600px) {
 
@@ -425,6 +661,8 @@ a:hover {
         padding-bottom: 45px;
     }
 
+    /* FILTERS */
+
     .filters {
         padding: 18px;
         gap: 15px;
@@ -434,6 +672,8 @@ a:hover {
         min-width: 100%;
     }
 
+    /* MAP */
+
     .map-section {
         padding: 18px;
     }
@@ -441,6 +681,8 @@ a:hover {
     #world-map {
         min-height: 320px;
     }
+
+    /* STATISTIC CARDS */
 
     .stats-grid {
         grid-template-columns: 1fr;
@@ -456,8 +698,12 @@ a:hover {
     }
 
     .period-pad-metrics {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0;
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .period-pad-metrics .stat-value {
+        font-size: 2rem;
     }
 
     .stat-card h4 {
@@ -468,8 +714,27 @@ a:hover {
         font-size: 2.2rem;
     }
 
+    /* ABOUT THE DATA */
+
     .about-data {
         padding: 22px;
+    }
+
+    /* TAKE ACTION */
+
+    .take-action {
+        padding: 20px;
+    }
+
+    .action-card {
+        min-height: 180px;
+        padding: 20px;
+    }
+
+    .action-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.4rem;
     }
 }
 
@@ -484,7 +749,10 @@ select:focus-visible {
     outline-offset: 3px;
 }
 
+/* Respect reduced-motion preferences */
+
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
