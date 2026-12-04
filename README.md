@@ -47,4 +47,3 @@ The MHI score is a proposed project-specific measure, not an official published 
 11. https://thepadproject.org/donate/
 12. https://www.daysforgirls.org/volunteer/
 13. https://www.globalmenstrualcollective.org/?utm_source=chatgpt.com
-14. 
