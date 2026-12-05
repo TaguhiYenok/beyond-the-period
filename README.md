@@ -66,7 +66,7 @@ The dashboard reads CSV files from the `data/` directory. After editing a CSV fi
 
 ## Data Sources
 
-Planned sources include UNICEF and the World Bank. Final datasets, scoring methodology, and limitations will be documented as the project develops.
+The project menstrual health indicators come from the [UNICEF/WHO JMP Report 2025](https://data.unicef.org/resources/jmp-report-2025/). The period-pad price and income indicators come from the resources listed below. Scoring methodology and limitations are documented as the project develops.
 
 ## Technologies
 

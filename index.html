@@ -89,10 +89,6 @@
               Menstrual Material Use — Existing project dataset
             </option>
 
-            <option value="world_bank_materials">
-              Menstrual Material Use — World Bank
-            </option>
-
             <option value="period_pad_costs">
               Period Pad Price and Lifetime Cost — 2024
             </option>
@@ -127,6 +123,10 @@
           Choose an indicator and year to explore menstrual health estimates
           across countries. Click a colored country on the map to view its
           statistics.
+        </p>
+
+        <p id="map-indicator-description" aria-live="polite">
+          Loading indicator description...
         </p>
 
         <!-- YEAR AND COVERAGE INFORMATION -->
@@ -168,25 +168,13 @@
 
             <output class="stat-value" id="materials-value"> -- </output>
 
-            <p class="stat-description">
-              Percentage reporting use of menstrual materials. The original
-              source attribution for this project dataset is being verified.
-            </p>
-          </div>
-
-          <!-- WORLD BANK MATERIAL USE -->
-
-          <div class="stat-card">
-            <h4>Menstrual Material Use — World Bank</h4>
-
-            <output class="stat-value" id="world-bank-materials-value">
-              --
-            </output>
-
-            <p class="stat-description">
-              Percentage of women and girls ages 15–49 who had a menstrual
-              period in the last year and use menstrual materials. World Bank
-              data; shown separately from the project dataset.
+            <p
+              class="stat-description"
+              data-indicator-description="materials_total"
+            >
+              Percentage of women and girls age 15-49 who have menstruated in
+              the previous year and report using menstrual materials. Source:
+              UNICEF/WHO JMP Report 2025.
             </p>
           </div>
 
@@ -223,7 +211,10 @@
               </div>
             </div>
 
-            <p class="stat-description">
+            <p
+              class="stat-description"
+              data-indicator-description="period_pad_costs"
+            >
               Lifetime cost is estimated by multiplying the cheapest pad price
               by 11,400 lifetime pad uses. This is a report estimate, not an
               individual cost prediction.
@@ -237,9 +228,13 @@
 
             <output class="stat-value" id="private-value"> -- </output>
 
-            <p class="stat-description">
-              Percentage with a private place to wash and change menstrual
-              materials.
+            <p
+              class="stat-description"
+              data-indicator-description="private_total"
+            >
+              Percentage of women and girls age 15-49 who have menstruated in
+              the previous year and have a private place to wash and change
+              menstrual materials.
             </p>
           </div>
 
@@ -250,8 +245,12 @@
 
             <output class="stat-value" id="participation-value"> -- </output>
 
-            <p class="stat-description">
-              Percentage reporting participation in activities during
+            <p
+              class="stat-description"
+              data-indicator-description="participation_total"
+            >
+              Percentage of women and girls age 15-49 who have menstruated in
+              the previous year and participate in activities during
               menstruation.
             </p>
           </div>
@@ -269,24 +268,16 @@
           The existing project indicators are loaded from
           <code
             >data/beyond_the_period_unicef_menstrual_health_all_years.csv</code
-          >. The file's upstream source and processing have not yet been
-          verified; its filename alone does not establish UNICEF/WHO JMP
-          provenance.
-        </p>
-
-        <p>
-          The separate World Bank menstrual material use indicator is loaded
-          from
-          <code>data/world_bank_menstrual_material_rates.csv</code>. See the
+          >. This project dataset comes from
           <a
-            href="https://genderdata.worldbank.org/en/indicator/sg-mhg-umdp-zs"
+            href="https://data.unicef.org/resources/jmp-report-2025/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            World Bank indicator page
-          </a>
-          for its published title and details. Although the measures are
-          similar, their values are kept separate and may differ.
+            UNICEF/WHO JMP Report 2025 </a
+          >, with indicators prepared for the Beyond the Period project. Values
+          may represent modeled or interpolated observations for the country
+          and year rather than direct survey observations.
         </p>
 
         <p>

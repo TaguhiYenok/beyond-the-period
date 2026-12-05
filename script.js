@@ -11,22 +11,14 @@
 const DATA_FILE =
     "data/beyond_the_period_unicef_menstrual_health_all_years.csv";
 
-const WORLD_BANK_DATA_FILE =
-    "data/world_bank_menstrual_material_rates.csv";
-
 const PERIOD_PAD_DATA_FILE =
     "data/period_pad_prices_by_country_2024.csv";
 
 const INCOME_DATA_FILE =
     "data/beyond_the_period_income_by_country_year.csv";
 
-const WORLD_BANK_VALUE_COLUMN =
-    "Women and girls who use menstrual materials " +
-    "(% of women and girls ages 15-49 who had a menstrual period within the last year)";
-
 // Dashboard state
 let menstrualData = [];
-let worldBankData = [];
 let periodPadData = [];
 let incomeData = [];
 
@@ -40,19 +32,7 @@ const indicators = {
         label: "Menstrual Material Use (existing project dataset)",
         dataSource: "project",
         field: "materials_total",
-        maxValue: 100,
-        description:
-            "Percentage reporting menstrual material use"
-    },
-
-    world_bank_materials: {
-        label: "Menstrual Material Use (World Bank)",
-        dataSource: "worldBank",
-        field: "value",
-        maxValue: 100,
-        description:
-            "Women and girls ages 15–49 who had a menstrual period " +
-            "in the last year and use menstrual materials"
+        maxValue: 100
     },
 
     period_pad_costs: {
@@ -64,27 +44,21 @@ const indicators = {
         maxValues: {
             lifetimeCost: 3000
         },
-        currency: true,
-        description:
-            "Price of the cheapest pad and estimated lifetime pad cost"
+        currency: true
     },
 
     private_total: {
         label: "Access to a Private Place",
         dataSource: "project",
         field: "private_total",
-        maxValue: 100,
-        description:
-            "Percentage with a private place to wash and change"
+        maxValue: 100
     },
 
     participation_total: {
         label: "Participation in Daily Activities",
         dataSource: "project",
         field: "participation_total",
-        maxValue: 100,
-        description:
-            "Percentage reporting participation during menstruation"
+        maxValue: 100
     }
 };
 
@@ -143,13 +117,10 @@ async function loadData() {
         // Load the three existing required datasets
         const [
             menstrualRows,
-            worldBankRows,
             periodPadRows
         ] = await Promise.all([
 
             loadCSV(DATA_FILE),
-
-            loadCSV(WORLD_BANK_DATA_FILE),
 
             loadCSV(PERIOD_PAD_DATA_FILE)
 
@@ -176,32 +147,6 @@ async function loadData() {
                 iso3: row.iso3.trim().toUpperCase(),
 
                 year: Number(row.year)
-            }));
-
-
-        // ----------------------------------
-        // World Bank menstrual material use
-        // ----------------------------------
-
-        worldBankData = worldBankRows
-
-            .filter(row =>
-                row.Economy &&
-                row["Economy Code"] &&
-                String(row.Year).trim() !== "" &&
-                Number.isFinite(Number(row.Year))
-            )
-
-            .map(row => ({
-                country: row.Economy.trim(),
-
-                iso3: row["Economy Code"]
-                    .trim()
-                    .toUpperCase(),
-
-                year: Number(row.Year),
-
-                value: row[WORLD_BANK_VALUE_COLUMN]
             }));
 
 
@@ -238,7 +183,6 @@ async function loadData() {
         // Verify required datasets loaded
         if (
             menstrualData.length === 0 ||
-            worldBankData.length === 0 ||
             periodPadData.length === 0
         ) {
 
@@ -313,11 +257,6 @@ async function loadData() {
         );
 
         console.log(
-            "World Bank menstrual material records:",
-            worldBankData.length
-        );
-
-        console.log(
             "Period pad records:",
             periodPadData.length
         );
@@ -360,6 +299,8 @@ function populateYearDropdown() {
     if (!indicatorConfig) {
         return;
     }
+
+    updateMapIndicatorDescription();
 
     const sourceData =
         getIndicatorSourceData(indicatorConfig);
@@ -420,6 +361,29 @@ function populateYearDropdown() {
         : years[0];
 
     yearSelect.value = String(selectedYear);
+
+    updateMapIndicatorDescription();
+}
+
+
+function updateMapIndicatorDescription() {
+
+    const indicator =
+        document.getElementById("indicator-select").value;
+
+    const descriptionElement =
+        document.querySelector(
+            `[data-indicator-description="${indicator}"]`
+        );
+
+    setText(
+        "map-indicator-description",
+        descriptionElement
+            ? descriptionElement.textContent
+                .replace(/\s+/g, " ")
+                .trim()
+            : ""
+    );
 }
 
 
@@ -437,7 +401,6 @@ function populateCountryDropdown() {
     // Preserve existing country sources
     [
         menstrualData,
-        worldBankData,
         periodPadData,
         incomeData
     ].forEach(sourceData => {
@@ -553,9 +516,6 @@ function getNumericValue(value) {
 function getIndicatorSourceData(indicatorConfig) {
 
     switch (indicatorConfig.dataSource) {
-
-        case "worldBank":
-            return worldBankData;
 
         case "periodPads":
             return periodPadData;
@@ -790,12 +750,6 @@ function updateSelectedCountry() {
             menstrualData
         );
 
-    const worldBankCountry =
-        findCountry(
-            selectedCountry,
-            worldBankData
-        );
-
     const periodPadCountry =
         findCountry(
             selectedCountry,
@@ -810,7 +764,6 @@ function updateSelectedCountry() {
 
     if (
         !projectCountry &&
-        !worldBankCountry &&
         !periodPadCountry &&
         !incomeCountry
     ) {
@@ -822,7 +775,6 @@ function updateSelectedCountry() {
 
     updateCountryStats(
         projectCountry,
-        worldBankCountry,
         periodPadCountry
     );
 }
@@ -834,7 +786,6 @@ function updateSelectedCountry() {
 
 function updateCountryStats(
     projectCountry,
-    worldBankCountry,
     periodPadCountry
 ) {
 
@@ -843,8 +794,6 @@ function updateCountryStats(
     ).textContent =
 
         projectCountry?.country ||
-
-        worldBankCountry?.country ||
 
         periodPadCountry?.country ||
 
@@ -881,16 +830,6 @@ function updateCountryStats(
         "participation-value",
         formatPercentage(
             projectCountry?.participation_total
-        )
-    );
-
-
-    // World Bank menstrual material use
-
-    setText(
-        "world-bank-materials-value",
-        formatPercentage(
-            worldBankCountry?.value
         )
     );
 
@@ -977,7 +916,6 @@ function clearCountryStats() {
         "materials-value",
         "private-value",
         "participation-value",
-        "world-bank-materials-value",
         "pad-price-value",
         "pad-lifetime-cost-value",
         "income-value"
@@ -1017,7 +955,6 @@ function showMissingCountryData() {
         "materials-value",
         "private-value",
         "participation-value",
-        "world-bank-materials-value",
         "pad-price-value",
         "pad-lifetime-cost-value",
         "income-value"
@@ -1344,8 +1281,6 @@ function updateMapLabels(
         indicators[indicator];
 
     const sourceLabel = {
-
-        worldBank: "World Bank",
 
         periodPads:
             "Healthnews 2024 report (IBMNC)",
