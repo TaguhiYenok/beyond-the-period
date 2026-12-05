@@ -1,20 +1,20 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta name="description"
-          content="Explore global menstrual health data,
+    <meta
+      name="description"
+      content="Explore global menstrual health data,
           access to menstrual materials, privacy,
-          and participation across countries.">
+          and participation across countries."
+    />
 
     <title>Beyond the Period | Global Menstrual Health</title>
 
     <!-- Website styling -->
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=2" />
 
     <!-- Plotly: Interactive maps and charts -->
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
@@ -24,19 +24,18 @@
 
     <!-- Dashboard JavaScript -->
     <script src="script.js" defer></script>
-</head>
+  </head>
 
-<body>
-
+  <body>
     <!-- =====================================
          HEADER
     ====================================== -->
 
     <header class="header">
-        <div class="container">
-            <h1>Beyond the Period</h1>
-            <p>Mapping Global Menstrual Health Inequality</p>
-        </div>
+      <div class="container">
+        <h1>Beyond the Period</h1>
+        <p>Mapping Global Menstrual Health Inequality</p>
+      </div>
     </header>
 
     <!-- =====================================
@@ -44,21 +43,18 @@
     ====================================== -->
 
     <section class="introduction container">
-        <h2>Explore Menstrual Health Around the World</h2>
+      <h2>Explore Menstrual Health Around the World</h2>
 
-        <p>
-            Menstrual health is an important part of health,
-            education, and everyday life. However, access
-            to menstrual products, private spaces, and
-            appropriate sanitation facilities varies
-            around the world.
-        </p>
+      <p>
+        Menstrual health is an important part of health, education, and everyday
+        life. However, access to menstrual products, private spaces, and
+        appropriate sanitation facilities varies around the world.
+      </p>
 
-        <p>
-            Explore country-level data to better understand
-            menstrual health inequalities and the challenges
-            people face in different regions.
-        </p>
+      <p>
+        Explore country-level data to better understand menstrual health
+        inequalities and the challenges people face in different regions.
+      </p>
     </section>
 
     <!-- =====================================
@@ -66,527 +62,394 @@
     ====================================== -->
 
     <main class="dashboard container">
+      <h2>Global Menstrual Health Dashboard</h2>
 
-        <h2>Global Menstrual Health Dashboard</h2>
-
-        <!-- =================================
+      <!-- =================================
              FILTERS
         ================================== -->
 
-        <section class="filters"
-                 aria-label="Dashboard filters">
+      <section class="filters" aria-label="Dashboard filters">
+        <!-- COUNTRY SELECTOR -->
 
-            <!-- COUNTRY SELECTOR -->
+        <div class="filter-group">
+          <label for="country-select"> Select a Country </label>
 
-            <div class="filter-group">
-                <label for="country-select">
-                    Select a Country
-                </label>
+          <select id="country-select">
+            <option value="">Choose a country</option>
+          </select>
+        </div>
 
-                <select id="country-select">
-                    <option value="">
-                        Choose a country
-                    </option>
-                </select>
-            </div>
+        <!-- INDICATOR SELECTOR -->
 
-            <!-- INDICATOR SELECTOR -->
+        <div class="filter-group">
+          <label for="indicator-select"> Select an Indicator </label>
 
-            <div class="filter-group">
-                <label for="indicator-select">
-                    Select an Indicator
-                </label>
+          <select id="indicator-select">
+            <option value="materials_total">
+              Menstrual Material Use — Existing project dataset
+            </option>
 
-                <select id="indicator-select">
+            <option value="world_bank_materials">
+              Menstrual Material Use — World Bank
+            </option>
 
-                    <option value="materials_total">
-                        Menstrual Material Use — Existing project dataset
-                    </option>
+            <option value="period_pad_costs">
+              Period Pad Price and Lifetime Cost — 2024
+            </option>
 
-                    <option value="world_bank_materials">
-                        Menstrual Material Use — World Bank
-                    </option>
+            <option value="private_total">Access to a Private Place</option>
 
-                    <option value="period_pad_costs">
-                        Period Pad Price and Lifetime Cost — 2024
-                    </option>
+            <option value="participation_total">
+              Participation in Daily Activities
+            </option>
+          </select>
+        </div>
 
-                    <option value="private_total">
-                        Access to a Private Place
-                    </option>
+        <!-- YEAR SELECTOR -->
 
-                    <option value="participation_total">
-                        Participation in Daily Activities
-                    </option>
+        <div class="filter-group">
+          <label for="year-select"> Select a Year </label>
 
-                </select>
-            </div>
+          <select id="year-select">
+            <option value="">Loading years...</option>
+          </select>
+        </div>
+      </section>
 
-            <!-- YEAR SELECTOR -->
-
-            <div class="filter-group">
-                <label for="year-select">
-                    Select a Year
-                </label>
-
-                <select id="year-select">
-                    <option value="">
-                        Loading years...
-                    </option>
-                </select>
-            </div>
-
-        </section>
-
-        <!-- =================================
+      <!-- =================================
              WORLD MAP
         ================================== -->
 
-        <section class="map-section">
+      <section class="map-section">
+        <h3>Interactive World Map</h3>
 
-            <h3>Interactive World Map</h3>
+        <p>
+          Choose an indicator and year to explore menstrual health estimates
+          across countries. Click a colored country on the map to view its
+          statistics.
+        </p>
 
-            <p>
-                Choose an indicator and year to explore
-                menstrual health estimates across countries.
-                Click a colored country on the map to view
-                its statistics.
-            </p>
+        <!-- YEAR AND COVERAGE INFORMATION -->
 
-            <!-- YEAR AND COVERAGE INFORMATION -->
+        <p id="map-year-label" aria-live="polite">Loading reporting year...</p>
 
-            <p id="map-year-label" aria-live="polite">
-                Loading reporting year...
-            </p>
+        <p id="map-coverage" aria-live="polite">Loading data coverage...</p>
 
-            <p id="map-coverage" aria-live="polite">
-                Loading data coverage...
-            </p>
+        <!-- PLOTLY MAP -->
 
-            <!-- PLOTLY MAP -->
+        <div
+          id="world-map"
+          role="region"
+          aria-label="Interactive world map of menstrual health indicators"
+        ></div>
 
-            <div id="world-map"
-                 role="region"
-                 aria-label="Interactive world map of menstrual health indicators">
-            </div>
+        <p class="map-note">
+          Countries without available data for the selected indicator and year
+          appear gray. The selected year and source are shown above the map. For
+          the 2024 period-pad indicator, map colors show cheapest-pad price;
+          hover over a country to see its estimated lifetime cost as well.
+        </p>
+      </section>
 
-            <p class="map-note">
-                Countries without available data for the
-                selected indicator and year appear gray.
-                The selected year and source are shown above
-                the map. For the 2024 period-pad indicator,
-                map colors show cheapest-pad price; hover
-                over a country to see its estimated lifetime
-                cost as well.
-            </p>
-
-        </section>
-
-        <!-- =================================
+      <!-- =================================
              COUNTRY STATISTICS
         ================================== -->
 
-        <section class="country-section">
+      <section class="country-section">
+        <h3 id="selected-country-name">Select a country to explore its data</h3>
 
-            <h3 id="selected-country-name">
-                Select a country to explore its data
-            </h3>
+        <p id="data-year" aria-live="polite"></p>
 
-            <p id="data-year" aria-live="polite"></p>
+        <div class="stats-grid">
+          <!-- MATERIAL USE -->
 
-            <div class="stats-grid">
+          <div class="stat-card">
+            <h4>Menstrual Material Use — Existing project dataset</h4>
 
-                <!-- MATERIAL USE -->
+            <output class="stat-value" id="materials-value"> -- </output>
 
-                <div class="stat-card">
+            <p class="stat-description">
+              Percentage reporting use of menstrual materials. The original
+              source attribution for this project dataset is being verified.
+            </p>
+          </div>
 
-                    <h4>
-                        Menstrual Material Use — Existing project dataset
-                    </h4>
+          <!-- WORLD BANK MATERIAL USE -->
 
-                    <output class="stat-value"
-                            id="materials-value">
-                        --
-                    </output>
+          <div class="stat-card">
+            <h4>Menstrual Material Use — World Bank</h4>
 
-                    <p class="stat-description">
-                        Percentage reporting use of
-                        menstrual materials. The original
-                        source attribution for this project
-                        dataset is being verified.
-                    </p>
+            <output class="stat-value" id="world-bank-materials-value">
+              --
+            </output>
 
-                </div>
+            <p class="stat-description">
+              Percentage of women and girls ages 15–49 who had a menstrual
+              period in the last year and use menstrual materials. World Bank
+              data; shown separately from the project dataset.
+            </p>
+          </div>
 
-                <!-- WORLD BANK MATERIAL USE -->
+          <!-- PERIOD PAD PRICE AND LIFETIME COST -->
 
-                <div class="stat-card">
+          <div class="stat-card period-pad-card">
+            <h4>Period Pad Price and Lifetime Cost — 2024</h4>
 
-                    <h4>Menstrual Material Use — World Bank</h4>
+            <div class="period-pad-metrics">
+              <div>
+                <p class="stat-description">Cheapest pad price</p>
 
-                    <output class="stat-value"
-                            id="world-bank-materials-value">
-                        --
-                    </output>
+                <output class="stat-value" id="pad-price-value"> -- </output>
+              </div>
 
-                    <p class="stat-description">
-                        Percentage of women and girls ages
-                        15–49 who had a menstrual period in
-                        the last year and use menstrual
-                        materials. World Bank data; shown
-                        separately from the project dataset.
-                    </p>
+              <div>
+                <p class="stat-description">Estimated lifetime pad cost</p>
 
-                </div>
+                <output class="stat-value" id="pad-lifetime-cost-value">
+                  --
+                </output>
+              </div>
 
-                <!-- PERIOD PAD PRICE AND LIFETIME COST -->
+              <div>
+                <p class="stat-description">Average daily income/consumption</p>
 
-                <div class="stat-card period-pad-card">
+                <output class="stat-value" id="income-value"> -- </output>
 
-                    <h4>
-                        Period Pad Price and Lifetime Cost — 2024
-                    </h4>
+                <p class="stat-description">
+                  2021 international dollars per person/day
+                </p>
 
-                    <div class="period-pad-metrics">
-
-                        <div>
-                            <p class="stat-description">
-                                Cheapest pad price
-                            </p>
-
-                            <output class="stat-value"
-                                    id="pad-price-value">
-                                --
-                            </output>
-                        </div>
-
-                        <div>
-                            <p class="stat-description">
-                                Estimated lifetime pad cost
-                            </p>
-
-                            <output class="stat-value"
-                                    id="pad-lifetime-cost-value">
-                                --
-                            </output>
-                        </div>
-
-                        <div>
-                            <p class="stat-description">
-                                Average daily income/consumption
-                            </p>
-
-                            <output class="stat-value"
-                                    id="income-value">
-                                --
-                            </output>
-
-                            <p class="stat-description">
-                                2021 international dollars
-                                per person/day
-                            </p>
-
-                            <p class="stat-description"
-                               id="income-year">
-                            </p>
-                        </div>
-
-                    </div>
-
-                    <p class="stat-description">
-                        Lifetime cost is estimated by multiplying
-                        the cheapest pad price by 11,400 lifetime
-                        pad uses. This is a report estimate, not
-                        an individual cost prediction.
-                    </p>
-
-                </div>
-
-                <!-- PRIVACY -->
-
-                <div class="stat-card">
-
-                    <h4>Private Place to Change</h4>
-
-                    <output class="stat-value"
-                            id="private-value">
-                        --
-                    </output>
-
-                    <p class="stat-description">
-                        Percentage with a private place
-                        to wash and change menstrual
-                        materials.
-                    </p>
-
-                </div>
-
-                <!-- PARTICIPATION -->
-
-                <div class="stat-card">
-
-                    <h4>Participation in Activities</h4>
-
-                    <output class="stat-value"
-                            id="participation-value">
-                        --
-                    </output>
-
-                    <p class="stat-description">
-                        Percentage reporting participation
-                        in activities during menstruation.
-                    </p>
-
-                </div>
-
+                <p class="stat-description" id="income-year"></p>
+              </div>
             </div>
 
-        </section>
+            <p class="stat-description">
+              Lifetime cost is estimated by multiplying the cheapest pad price
+              by 11,400 lifetime pad uses. This is a report estimate, not an
+              individual cost prediction.
+            </p>
+          </div>
 
-        <!-- =================================
+          <!-- PRIVACY -->
+
+          <div class="stat-card">
+            <h4>Private Place to Change</h4>
+
+            <output class="stat-value" id="private-value"> -- </output>
+
+            <p class="stat-description">
+              Percentage with a private place to wash and change menstrual
+              materials.
+            </p>
+          </div>
+
+          <!-- PARTICIPATION -->
+
+          <div class="stat-card">
+            <h4>Participation in Activities</h4>
+
+            <output class="stat-value" id="participation-value"> -- </output>
+
+            <p class="stat-description">
+              Percentage reporting participation in activities during
+              menstruation.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================
              ABOUT THE DATA
         ================================== -->
 
-        <section class="about-data">
+      <section class="about-data">
+        <h3>About the Data</h3>
 
-            <h3>About the Data</h3>
+        <p>
+          The existing project indicators are loaded from
+          <code
+            >data/beyond_the_period_unicef_menstrual_health_all_years.csv</code
+          >. The file's upstream source and processing have not yet been
+          verified; its filename alone does not establish UNICEF/WHO JMP
+          provenance.
+        </p>
 
-            <p>
-                The existing project indicators are loaded
-                from
-                <code>data/beyond_the_period_unicef_menstrual_health_all_years.csv</code>.
-                The file's upstream source and processing
-                have not yet been verified; its filename
-                alone does not establish UNICEF/WHO JMP
-                provenance.
-            </p>
+        <p>
+          The separate World Bank menstrual material use indicator is loaded
+          from
+          <code>data/world_bank_menstrual_material_rates.csv</code>. See the
+          <a
+            href="https://genderdata.worldbank.org/en/indicator/sg-mhg-umdp-zs"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            World Bank indicator page
+          </a>
+          for its published title and details. Although the measures are
+          similar, their values are kept separate and may differ.
+        </p>
 
-            <p>
-                The separate World Bank menstrual material
-                use indicator is loaded from
-                <code>data/world_bank_menstrual_material_rates.csv</code>.
-                See the
-                <a
-                    href="https://genderdata.worldbank.org/en/indicator/sg-mhg-umdp-zs"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    World Bank indicator page
-                </a>
-                for its published title and details.
-                Although the measures are similar, their
-                values are kept separate and may differ.
-            </p>
+        <p>
+          The period-pad price indicator uses the 2024 report,
+          <a
+            href="https://www.ibmnc.org/global-report-the-cost-of-having-a-period-in-2024/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            The Cost of Having a Period in 2024 </a
+          >. It compares the cheapest pad prices found in 30 countries,
+          converted to U.S. dollars, and estimates lifetime cost using 11,400
+          pad uses. The report says prices were collected through online
+          searches of local retailers; they may not represent current prices or
+          everyone’s costs. The map shows pad price, while country details and
+          map hovers also show estimated lifetime cost.
+        </p>
 
-            <p>
-                The period-pad price indicator uses the 2024
-                report,
-                <a
-                    href="https://www.ibmnc.org/global-report-the-cost-of-having-a-period-in-2024/"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    The Cost of Having a Period in 2024
-                </a>.
-                It compares the cheapest pad prices found in
-                30 countries, converted to U.S. dollars, and
-                estimates lifetime cost using 11,400 pad uses.
-                The report says prices were collected through
-                online searches of local retailers; they may
-                not represent current prices or everyone’s
-                costs. The map shows pad price, while country
-                details and map hovers also show estimated
-                lifetime cost.
-            </p>
+        <p>
+          The average daily income or consumption figures come from the World
+          Bank Poverty and Inequality Platform, processed by Our World in Data.
+          Values are measured in 2021 purchasing-power- adjusted international
+          dollars per person per day, not ordinary U.S. dollars or wages. The
+          income observation year may differ from the selected pad-price year.
+          See the
+          <a
+            href="https://ourworldindata.org/grapher/incomes-across-distribution-wb"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Our World in Data income dataset </a
+          >.
+        </p>
 
-            <p>
-                The average daily income or consumption figures
-                come from the World Bank Poverty and Inequality
-                Platform, processed by Our World in Data.
-                Values are measured in 2021 purchasing-power-
-                adjusted international dollars per person per
-                day, not ordinary U.S. dollars or wages.
-                The income observation year may differ from
-                the selected pad-price year.
-                See the
-                <a
-                    href="https://ourworldindata.org/grapher/incomes-across-distribution-wb"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    Our World in Data income dataset
-                </a>.
-            </p>
+        <p>
+          The year selector allows users to explore years with values for the
+          selected indicator. Countries without available values for that year
+          are not assigned values from another year for the map indicator.
+          Income values may use the latest available observation within five
+          years before the selected year.
+        </p>
 
-            <p>
-                The year selector allows users to explore
-                years with values for the selected
-                indicator. Countries without available
-                values for that year are not assigned
-                values from another year for the map
-                indicator. Income values may use the latest
-                available observation within five years
-                before the selected year.
-            </p>
+        <p>
+          Data availability varies across countries and indicators. The selected
+          source and data year are identified on the map.
+        </p>
 
-            <p>
-                Data availability varies across countries
-                and indicators. The selected source and
-                data year are identified on the map.
-            </p>
+        <p>Missing data does not mean that access is zero.</p>
+      </section>
 
-            <p>
-                Missing data does not mean that access
-                is zero.
-            </p>
-
-        </section>
-
-        <!-- =====================================
+      <!-- =====================================
              TAKE ACTION AGAINST PERIOD POVERTY
              NEW SECTION
         ====================================== -->
 
-        <section class="take-action"
-                 aria-labelledby="take-action-title">
+      <section class="take-action" aria-labelledby="take-action-title">
+        <p class="action-eyebrow">GET INVOLVED</p>
 
-            <p class="action-eyebrow">
-                GET INVOLVED
+        <h2 id="take-action-title">Take Action Against Period Poverty</h2>
+
+        <p class="action-intro">
+          Explore ways to make a difference, from learning about menstrual
+          health to supporting organizations working to improve access.
+        </p>
+
+        <div class="action-grid">
+          <!-- DONATE -->
+
+          <a
+            class="action-card"
+            href="https://thepadproject.org/donate/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Donate through The Pad Project (opens in a new tab)"
+          >
+            <span class="action-icon" aria-hidden="true"> ♡ </span>
+
+            <h3>Donate</h3>
+
+            <p>
+              Support menstrual equity programs and organizations working to
+              improve access to period products.
             </p>
 
-            <h2 id="take-action-title">
-                Take Action Against Period Poverty
-            </h2>
+            <span class="action-link">
+              Explore
+              <span aria-hidden="true">↗</span>
+            </span>
+          </a>
 
-            <p class="action-intro">
-                Explore ways to make a difference, from
-                learning about menstrual health to supporting
-                organizations working to improve access.
+          <!-- RAISE AWARENESS -->
+
+          <a
+            class="action-card"
+            href="https://www.globalmenstrualcollective.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Explore the Global Menstrual Collective (opens in a new tab)"
+          >
+            <span class="action-icon" aria-hidden="true"> 📣 </span>
+
+            <h3>Raise Awareness</h3>
+
+            <p>
+              Share educational resources, start conversations, and advocate for
+              menstrual health equity.
             </p>
 
-            <div class="action-grid">
+            <span class="action-link">
+              Explore
+              <span aria-hidden="true">↗</span>
+            </span>
+          </a>
 
-                <!-- DONATE -->
+          <!-- VOLUNTEER -->
 
-                <a
-                    class="action-card"
-                    href="https://thepadproject.org/donate/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Donate through The Pad Project (opens in a new tab)"
-                >
+          <a
+            class="action-card"
+            href="https://www.daysforgirls.org/volunteer/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Volunteer with Days for Girls (opens in a new tab)"
+          >
+            <span class="action-icon" aria-hidden="true"> ♧ </span>
 
-                    <span class="action-icon"
-                          aria-hidden="true">
-                        ♡
-                    </span>
+            <h3>Volunteer</h3>
 
-                    <h3>Donate</h3>
+            <p>
+              Find opportunities to contribute your time and skills to
+              organizations supporting menstrual health.
+            </p>
 
-                    <p>
-                        Support menstrual equity programs
-                        and organizations working to improve
-                        access to period products.
-                    </p>
+            <span class="action-link">
+              Explore
+              <span aria-hidden="true">↗</span>
+            </span>
+          </a>
 
-                    <span class="action-link">
-                        Explore
-                        <span aria-hidden="true">↗</span>
-                    </span>
+          <!-- LEARN MORE -->
 
-                </a>
+          <a
+            class="action-card"
+            href="https://www.unicef.org/wash/menstrual-hygiene"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Learn about menstrual hygiene from UNICEF (opens in a new tab)"
+          >
+            <span class="action-icon" aria-hidden="true"> ▤ </span>
 
-                <!-- RAISE AWARENESS -->
+            <h3>Learn More</h3>
 
-                <a
-                    class="action-card"
-                    href="https://www.globalmenstrualcollective.org/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Explore the Global Menstrual Collective (opens in a new tab)"
-                >
+            <p>
+              Understand menstrual health, period poverty, and the challenges
+              people face around the world.
+            </p>
 
-                    <span class="action-icon"
-                          aria-hidden="true">
-                        📣
-                    </span>
-
-                    <h3>Raise Awareness</h3>
-
-                    <p>
-                        Share educational resources,
-                        start conversations, and advocate
-                        for menstrual health equity.
-                    </p>
-
-                    <span class="action-link">
-                        Explore
-                        <span aria-hidden="true">↗</span>
-                    </span>
-
-                </a>
-
-                <!-- VOLUNTEER -->
-
-                <a
-                    class="action-card"
-                    href="https://www.daysforgirls.org/volunteer/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Volunteer with Days for Girls (opens in a new tab)"
-                >
-
-                    <span class="action-icon"
-                          aria-hidden="true">
-                        ♧
-                    </span>
-
-                    <h3>Volunteer</h3>
-
-                    <p>
-                        Find opportunities to contribute
-                        your time and skills to organizations
-                        supporting menstrual health.
-                    </p>
-
-                    <span class="action-link">
-                        Explore
-                        <span aria-hidden="true">↗</span>
-                    </span>
-
-                </a>
-
-                <!-- LEARN MORE -->
-
-                <a
-                    class="action-card"
-                    href="https://www.unicef.org/wash/menstrual-hygiene"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Learn about menstrual hygiene from UNICEF (opens in a new tab)"
-                >
-
-                    <span class="action-icon"
-                          aria-hidden="true">
-                        ▤
-                    </span>
-
-                    <h3>Learn More</h3>
-
-                    <p>
-                        Understand menstrual health,
-                        period poverty, and the challenges
-                        people face around the world.
-                    </p>
-
-                    <span class="action-link">
-                        Explore
-                        <span aria-hidden="true">↗</span>
-                    </span>
-
-                </a>
-
-            </div>
-
-        </section>
-
+            <span class="action-link">
+              Explore
+              <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </div>
+      </section>
     </main>
 
     <!-- =====================================
@@ -594,13 +457,9 @@
     ====================================== -->
 
     <footer class="footer">
+      <p>Beyond the Period | A Student Data Visualization Project</p>
 
-        <p>
-            Beyond the Period |
-            A Student Data Visualization Project
-        </p>
-
+      <p class="ai-disclosure">AI was used to support building this project.</p>
     </footer>
-
-</body>
+  </body>
 </html>

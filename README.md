@@ -6,6 +6,56 @@ Beyond the Period is an interactive data visualization project designed to raise
 
 Our goal is to combine publicly available data from sources such as UNICEF and the World Bank to create a centralized dataset and an interactive website where users can explore menstrual health access across countries.
 
+## Local Setup and Run Instructions
+
+This project is a static HTML, CSS, and JavaScript website. It has no npm or Python package dependencies, but it should be served over HTTP rather than opened directly from `index.html` so the browser can load the CSV files.
+
+### Prerequisites
+
+- A modern web browser
+- Git
+- Python 3 (for the recommended local web server)
+- An internet connection for the Plotly and Papa Parse libraries loaded from CDNs
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/TaguhiYenok/beyond-the-period.git
+cd beyond-the-period
+```
+
+### 2. Start a local web server
+
+From the repository root, run:
+
+```bash
+python3 -m http.server 8765
+```
+
+On Windows, if `python3` is unavailable, use:
+
+```bash
+py -m http.server 8765
+```
+
+### 3. Open the website
+
+Visit [http://localhost:8765](http://localhost:8765) in your browser.
+
+Keep the terminal running while using the site. Press `Ctrl+C` to stop the server.
+
+### Optional: Use the VS Code Live Server extension
+
+You can also serve the repository with the VS Code Live Server extension:
+
+1. Open the repository folder in VS Code.
+2. Install the **Live Server** extension.
+3. Right-click `index.html` and select **Open with Live Server**.
+
+### Updating local data
+
+The dashboard reads CSV files from the `data/` directory. After editing a CSV file, refresh the browser. Keep the existing column names and data formats unless you also update the corresponding parsing logic in `script.js`.
+
 ## Project Features
 
 - **Menstrual Health Inequality (MHI) Score:** A proposed country-level metric measuring access to menstrual products, sanitation, and private facilities. Higher scores indicate better access.
@@ -25,25 +75,30 @@ Planned sources include UNICEF and the World Bank. Final datasets, scoring metho
 - GitHub for version control and collaboration
 - Netlify or a similar service for website deployment
 
-## Project Status
+## Project Status & Maintenance Note
 
-In development — UC San Diego CSE 194 / CSE 291A course project.
+Developed at UC San Diego for CSE 194 / CSE 291A course project. This site will not be maintained or updated with newly released data. Contact Imani Munyaka (UCSD professor) with questions or issues.
 
 ## Methodology
 
 The MHI score is a proposed project-specific measure, not an official published index. Its methodology, data coverage, and limitations will be documented before scores are released.
 
 ## Resources
-1. UNICEF - https://data.unicef.org/resources/jmp-report-2025/
-2. World Bank Group - https://genderdata.worldbank.org/en/indicator/sg-mhg-umdp-zs
-3. https://www.ibmnc.org/global-report-the-cost-of-having-a-period-in-2024/
-4. https://www.who.int/news/item/28-05-2024-global-report-reveals-major-gaps-in-menstrual-health-and-hygiene-in-schools
-5. https://www.who.int/news-room/fact-sheets/detail/menstrual-health
-6. https://period.org/uploads/2025-State-of-the-Period-Study.pdf 
-7. https://www.google.com/aclk?sa=L&pf=1&ai=DChsSEwj7keGht72XAxV2OEQIHfKlN_8YACICCAEQAhoCZHo&co=1&ase=2&gclid=CjwKCAjw88HWBhA3EiwAo2Zd6BW2x2LNmFpGu4rVfwHr4uwrTjtTwnH4tA2Wgjo8joOFi6__JfQlahoC3rcQAvD_BwE&ei=_IPRasiyK-vNkPIPtbz2sAg&cid=CAASZuRod3FofNzKAa0w9FnqzyJn4SYGmATDto6PKzPIFd9j_b1zLZgK1bRVFlAH9iUrlRW3-52DONpao9y_3kk2GqazLLjkIDhUpldmIFNskXrxlb6givm5GHS2yLU_-9HVcRST8j6J3g&cce=2&category=acrcp_v1_32&sig=AOD64_23v4KjuVSoiGLmrjhyvsez50P4JQ&q&sqi=2&nis=4&adurl=https://www.netlify.com/?url%3Dhttps%253A%252F%252Fwww.netlify.com%252F%26gad_source%3D1%26gad_campaignid%3D24347653836%26gbraid%3D0AAAABE709kaNno2Eb8mno_sPAqPqciFkl%26gclid%3DCjwKCAjw88HWBhA3EiwAo2Zd6BW2x2LNmFpGu4rVfwHr4uwrTjtTwnH4tA2Wgjo8joOFi6__JfQlahoC3rcQAvD_BwE&ved=2ahUKEwjIoNuht72XAxXrJkQIHTWeHYYQ0Qx6BAgPEAE
-8. https://data.unicef.org/resources/jmp-report-2025/?utm_source=chatgpt.com
-9. https://genderdata.worldbank.org/en/indicator/sg-mhg-umdp-zs?utm_source=chatgpt.com
-10. https://ourworldindata.org/grapher/incomes-across-distribution-wb?indicator=mean&decile=nan&period=day&survey_comparability=no_spells&utm_source=chatgpt.com
-11. https://thepadproject.org/donate/
-12. https://www.daysforgirls.org/volunteer/
-13. https://www.globalmenstrualcollective.org/?utm_source=chatgpt.com
+
+1. [UNICEF/WHO JMP 2025 Report](https://data.unicef.org/resources/jmp-report-2025/)
+2. [UNICEF: Water, Sanitation and Hygiene (WASH)](https://www.unicef.org/water-sanitation-and-hygiene-wash)
+3. [World Bank: Menstrual Material Use Indicator](https://genderdata.worldbank.org/en/indicator/sg-mhg-umdp-zs)
+4. [The Cost of Having a Period in 2024](https://www.ibmnc.org/global-report-the-cost-of-having-a-period-in-2024/)
+5. [WHO: Global Report Reveals Major Gaps in Menstrual Health and Hygiene in Schools](https://www.who.int/news/item/28-05-2024-global-report-reveals-major-gaps-in-menstrual-health-and-hygiene-in-schools)
+6. [WHO: Menstrual Health](https://www.who.int/news-room/fact-sheets/detail/menstrual-health)
+7. [2025 State of the Period Study](https://period.org/uploads/2025-State-of-the-Period-Study.pdf)
+8. [Our World in Data: Incomes Across the Distribution](https://ourworldindata.org/grapher/incomes-across-distribution-wb?indicator=mean&decile=nan&period=day&survey_comparability=no_spells)
+9. [The Pad Project](https://thepadproject.org/donate/)
+10. [Days for Girls](https://www.daysforgirls.org/volunteer/)
+11. [Global Menstrual Collective](https://www.globalmenstrualcollective.org/)
+
+## Limitations Note
+
+Our various data sources do not always overlap with others for the same year and country, so direct comparison across our various indicators for a specfiic country using the data cards below the main visualization is not always possible. Each data source also doesn't cover every country or the same set of years, but by selecting an indicator and a year, accurate and available data is presented on the map. We prioritized utilizing reliable, accessible data that could help us to achieve our goal of raising awareness about menstrual health inequality, rather than relying on data without any gaps. Data is as fresh as 2024, with many data sources also including data from previous years.
+
+## Designated Contact Person
