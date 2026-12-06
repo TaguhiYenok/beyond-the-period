@@ -29,28 +29,20 @@ cd beyond-the-period
 From the repository root, run:
 
 ```bash
-python3 -m http.server 8765
+python3 -m http.server 8000
 ```
 
 On Windows, if `python3` is unavailable, use:
 
 ```bash
-py -m http.server 8765
+py -m http.server 8000
 ```
 
 ### 3. Open the website
 
-Visit [http://localhost:8765](http://localhost:8765) in your browser.
+Visit [http://localhost:8765](http://localhost:8000) in your browser.
 
 Keep the terminal running while using the site. Press `Ctrl+C` to stop the server.
-
-### Optional: Use the VS Code Live Server extension
-
-You can also serve the repository with the VS Code Live Server extension:
-
-1. Open the repository folder in VS Code.
-2. Install the **Live Server** extension.
-3. Right-click `index.html` and select **Open with Live Server**.
 
 ### Updating local data
 
