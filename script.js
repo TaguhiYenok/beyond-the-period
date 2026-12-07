@@ -29,7 +29,7 @@ let selectedYear = null;
 const indicators = {
 
     materials_total: {
-        label: "Menstrual Material Use (existing project dataset)",
+        label: "Menstrual Material Use",
         dataSource: "project",
         field: "materials_total",
         maxValue: 100
