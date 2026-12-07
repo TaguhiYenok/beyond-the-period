@@ -40,7 +40,7 @@ py -m http.server 8000
 
 ### 3. Open the website
 
-Visit [http://localhost:8765](http://localhost:8000) in your browser.
+Visit [http://localhost:8000](http://localhost:8000) in your browser.
 
 Keep the terminal running while using the site. Press `Ctrl+C` to stop the server.
 
@@ -58,7 +58,7 @@ The dashboard reads CSV files from the `data/` directory. After editing a CSV fi
 
 ## Data Sources
 
-The project menstrual health indicators come from the [UNICEF/WHO JMP Report 2025](https://data.unicef.org/resources/jmp-report-2025/). The period-pad price and income indicators come from the resources listed below. Scoring methodology and limitations are documented as the project develops.
+The project menstrual health indicators come from the [UNICEF/WHO JMP Report 2025](https://data.unicef.org/resources/jmp-report-2025/). The period-pad price and income indicators come from the resources listed below and on the site.
 
 ## Technologies
 
@@ -69,11 +69,9 @@ The project menstrual health indicators come from the [UNICEF/WHO JMP Report 202
 
 ## Project Status & Maintenance Note
 
-Developed at UC San Diego for CSE 194 / CSE 291A course project. This site will not be maintained or updated with newly released data. Contact Imani Munyaka (UCSD professor) with questions or issues.
+Developed at UC San Diego for CSE 194 / CSE 291A course project. Last updated 12/7/2026.
 
-## Methodology
-
-The MHI score is a proposed project-specific measure, not an official published index. Its methodology, data coverage, and limitations will be documented before scores are released.
+This site will be maintained and updated with new data as it's released. Contact the team ((Ishi Singh)[mailto:nishi@ucsd.edu], ((Taguhi Yenokyan)[mailto:tyenokyan@ucsd.edu], and (Sydney Zhang)[mailto:syz001@ucsd.edu])) with questions or issues.
 
 ## Resources
 
@@ -91,6 +89,10 @@ The MHI score is a proposed project-specific measure, not an official published 
 
 ## Limitations Note
 
-Our various data sources do not always overlap with others for the same year and country, so direct comparison across our various indicators for a specfiic country using the data cards below the main visualization is not always possible. Each data source also doesn't cover every country or the same set of years, but by selecting an indicator and a year, accurate and available data is presented on the map. We prioritized utilizing reliable, accessible data that could help us to achieve our goal of raising awareness about menstrual health inequality, rather than relying on data without any gaps. Data is as fresh as 2024, with many data sources also including data from previous years.
+Our various data sources do not always overlap with others for the same year and country, so direct comparison across our various indicators for a specfiic country using the data cards below the main visualization is not always available or possible. Each data source also doesn't cover every country or the same set of years, but by selecting an indicator and a year, accurate and available data is presented on the map. We prioritized utilizing reliable, accessible data that could help us to achieve our goal of raising awareness about menstrual health inequality, rather than limiting ourselves to exclusively using data without any gaps. Data is as fresh as 2024, with most data sources also including data from previous years.
 
 ## Designated Contact Person
+
+1. Taguhi Yenokyan (tyenokyan@ucsd.edu)[mailto:tyenokyan@ucsd.edu]
+2. Ishi Singh: (nishi@ucsd.edu)[mailto:nishi@ucsd.edu]
+3. Sydney Zhang: (syz001@ucsd.edu)[mailto:syz001@ucsd.edu]
