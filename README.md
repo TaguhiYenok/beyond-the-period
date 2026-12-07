@@ -50,28 +50,19 @@ The dashboard reads CSV files from the `data/` directory. After editing a CSV fi
 
 ## Project Features
 
-- **Menstrual Health Inequality (MHI) Score:** A proposed country-level metric measuring access to menstrual products, sanitation, and private facilities. Higher scores indicate better access.
-- **Interactive World Map:** Visualize and explore country-level MHI scores.
+- **Interactive World Map:** Visualize and explore country-level menstrual health data.
 - **Country Comparisons:** Compare menstrual health indicators across countries.
-- **Additional Visualizations:** Explore charts and graphs highlighting global inequalities.
 - **Take Action:** Find educational resources, organizations, and opportunities to support menstrual equity.
 
 ## Data Sources
 
 The project menstrual health indicators come from the [UNICEF/WHO JMP Report 2025](https://data.unicef.org/resources/jmp-report-2025/). The period-pad price and income indicators come from the resources listed below and on the site.
 
-## Technologies
-
-- Python for data cleaning and score calculations
-- HTML, CSS, and JavaScript for the website
-- GitHub for version control and collaboration
-- Netlify or a similar service for website deployment
-
 ## Project Status & Maintenance Note
 
 Developed at UC San Diego for CSE 194 / CSE 291A course project. Last updated 12/7/2026.
 
-This site will be maintained and updated with new data as it's released. Contact the team ((Ishi Singh)[mailto:nishi@ucsd.edu], ((Taguhi Yenokyan)[mailto:tyenokyan@ucsd.edu], and (Sydney Zhang)[mailto:syz001@ucsd.edu])) with questions or issues.
+This site will be maintained and updated with new data as it's released. Contact the team ([Ishi Singh](mailto:nishi@ucsd.edu), [Taguhi Yenokyan](mailto:tyenokyan@ucsd.edu), and [Sydney Zhang](mailto:syz001@ucsd.edu)) with questions or issues.
 
 ## Resources
 
@@ -93,6 +84,6 @@ Our various data sources do not always overlap with others for the same year and
 
 ## Designated Contact Person
 
-1. Taguhi Yenokyan (tyenokyan@ucsd.edu)[mailto:tyenokyan@ucsd.edu]
-2. Ishi Singh: (nishi@ucsd.edu)[mailto:nishi@ucsd.edu]
-3. Sydney Zhang: (syz001@ucsd.edu)[mailto:syz001@ucsd.edu]
+1. Taguhi Yenokyan [tyenokyan@ucsd.edu](mailto:tyenokyan@ucsd.edu)
+2. Ishi Singh: [nishi@ucsd.edu](mailto:nishi@ucsd.edu)
+3. Sydney Zhang: [syz001@ucsd.edu](mailto:syz001@ucsd.edu)
