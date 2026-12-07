@@ -94,7 +94,6 @@ Our team reached out to an organization called PERIOD, they are a global youth-l
 
 <img width="1397" height="597" alt="image" src="https://github.com/user-attachments/assets/8bb06ab7-e126-41eb-8b12-969f271817e4" />
 
-
 ## AI Use Disclosure
 
-Artificial intelligence (AI) tools were used to support the development of this project, specifically to assist in converting initial UI/UX wireframes into functional HTML/CSS/JS code structures and to help curate international resource links for developing regions. All AI-assisted code and content were reviewed and verified by the team.
+Artificial intelligence (AI) tools were used to support the development of this project, specifically to assist in developing functional HTML/CSS/JS code structures and to help curate international data resource links. All AI-assisted code and content were reviewed and verified by the team.
