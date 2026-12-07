@@ -87,3 +87,14 @@ Our various data sources do not always overlap with others for the same year and
 1. Taguhi Yenokyan [tyenokyan@ucsd.edu](mailto:tyenokyan@ucsd.edu)
 2. Ishi Singh: [nishi@ucsd.edu](mailto:nishi@ucsd.edu)
 3. Sydney Zhang: [syz001@ucsd.edu](mailto:syz001@ucsd.edu)
+
+## Outreach
+
+Our team reached out to an organization called PERIOD, they are a global youth-led nonprofit dedicated to eradicating period poverty and menstrual stigma through service, education, and advocacy. By partnering with community chapters and grassroots networks, PERIOD. distributes millions of period products to underserved communities and pushes for systemic policy changes, such as eliminating the tampon tax and requiring free menstrual supplies in schools. We chose to share Beyond the Period with them because our interactive dashboard supports their mission to address global menstrual health disparities and economic barriers and can serve as a helpful educational and advocacy reference for their team and student chapters. Below is the outreach email we sent to them and we have not yet received a response.
+
+<img width="1397" height="597" alt="image" src="https://github.com/user-attachments/assets/8bb06ab7-e126-41eb-8b12-969f271817e4" />
+
+
+## AI Use Disclosure
+
+Artificial intelligence (AI) tools were used to support the development of this project, specifically to assist in converting initial UI/UX wireframes into functional HTML/CSS/JS code structures and to help curate international resource links for developing regions. All AI-assisted code and content were reviewed and verified by the team.
